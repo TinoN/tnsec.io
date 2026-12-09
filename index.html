@@ -131,11 +131,13 @@
   <h2>So arbeite ich</h2>
   <section id="arbeitsweise" aria-label="So arbeite ich">
     <p>So entwickle ich Software mit Claude Code: Einmal sorgfältig planen und ein Prüfnetz aus Tests aufbauen, dann Schritt für Schritt umsetzen, jeden Schritt in einer neuen Sitzung. Die Tests lese ich selbst, den Code prüft das Netz. Das geht auf zwei Wegen: schlank ohne weitere Werkzeuge oder mit firstmate, das die Arbeit auf mehrere Agenten verteilt.</p>
+    <p>Ich arbeite mit dem Abo Claude Pro. Es hat Nutzungslimits, für je fünf Stunden und für die Woche. Darauf ist der ganze Ablauf ausgelegt: kleine Schritte, neue Sitzungen, wenig Verschwendung.</p>
 
     <details>
       <summary>Begriffe</summary>
       <dl>
         <dt>Claude Code</dt><dd>Programmierwerkzeug von Anthropic, das mit KI im Terminal arbeitet.</dd>
+        <dt>Claude Pro</dt><dd>Das Abo, mit dem ich arbeite. Es begrenzt die Nutzung je fünf Stunden und je Woche.</dd>
         <dt>Opus</dt><dd>Das Claude-Modell, das ich zum Planen und für knifflige Stellen nehme.</dd>
         <dt>firstmate</dt><dd>Verteilt Aufgaben an Claude-Agenten (Worker) und hält ihren Stand fest.</dd>
         <dt>no-mistakes</dt><dd>Prüft automatisch, bevor etwas ausgeliefert wird: Code-Review, Tests, Doku und Lint, danach ein Pull Request.</dd>
@@ -242,7 +244,7 @@
     </div>
 
     <h3>Warum frische Sitzungen?</h3>
-    <p>Mit jedem Arbeitsschritt füllt sich der Kontext einer Sitzung. Deshalb gilt: eine Aufgabe pro Sitzung. Ab etwa 60 % den Stand sichern (<code>/sichern</code> bzw. <code>/stow</code>) und den Verlauf mit <code>/clear</code> leeren.</p>
+    <p>Mit jedem Arbeitsschritt wird der Gesprächsverlauf einer Sitzung länger. Bei jeder Nachricht liest Claude den ganzen Verlauf neu, eine volle Sitzung verbraucht also mit jedem Schritt mehr vom Limit des Abos. Deshalb gilt: eine Aufgabe pro Sitzung. Ab etwa 60 % den Stand sichern (<code>/sichern</code> bzw. <code>/stow</code>) und den Verlauf mit <code>/clear</code> leeren.</p>
     <div class="ctx jsonly" id="ctx">
       <p>Schematische Darstellung, keine echten Messwerte.</p>
       <div class="bar" role="img" aria-label="Kontext-Balken, schematisch; Markierung bei 60 %"><div class="fill" id="fill"></div><div class="mark"><span>60 %</span></div></div>
