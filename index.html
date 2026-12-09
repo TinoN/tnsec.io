@@ -199,9 +199,9 @@
         <p class="sub">Es arbeitet immer nur ein Worker (Opus 5.5). firstmate verteilt die Schritte: Tests und Code schreiben verschiedene Worker, damit keiner seine eigenen Tests passend macht. Ausgeliefert wird nur am Meilenstein, nach der Prüfung durch no-mistakes.</p>
         <div data-sec="einmal"><h4>Einmal pro Projekt</h4><ol>
           <li data-who="du"><strong class="t">Projekt anlegen</strong> <em class="w">(Du)</em>: <span class="d"><code>newproj &lt;name&gt;</code> legt Git, ein privates GitHub-Repo, Makefile, CLAUDE.md und die Konfiguration für no-mistakes an.</span></li>
-          <li data-who="claude"><strong class="t">Mit Opus planen</strong> <em class="w">(Claude)</em>: <span class="d">Ziel, Meilensteine und Abnahmekriterien kommen in PLAN.md. Du gibst sie frei.</span></li>
+          <li data-who="du"><strong class="t">firstmate starten</strong> <em class="w">(Du)</em>: <span class="d"><code>fm</code> starten, Modus <code>local-only</code>. Dazu sagen: erst die Tests, nach deiner Freigabe die Umsetzung.</span></li>
+          <li data-who="claude"><strong class="t">Mit Opus planen</strong> <em class="w">(Claude)</em>: <span class="d">In firstmate: Ziel, Meilensteine und Abnahmekriterien kommen in PLAN.md. Du gibst sie frei.</span></li>
           <li data-who="netz"><strong class="t">Prüfnetz einrichten</strong> <em class="w">(Prüfnetz)</em>: <span class="d">Ein eigener Worker richtet Testwerkzeug, Linter und Typprüfung ein, alles hinter <code>make check</code>.</span></li>
-          <li data-who="du"><strong class="t">firstmate einrichten</strong> <em class="w">(Du)</em>: <span class="d"><code>fm</code> starten, Modus <code>local-only</code>. Dazu sagen: erst die Tests, nach deiner Freigabe die Umsetzung.</span></li>
         </ol></div>
         <div data-sec="schritt"><h4>Jeder Arbeitsschritt (Schleife)</h4><ol>
           <li data-who="claude"><strong class="t">Aufgabe vergeben</strong> <em class="w">(Claude)</em>: <span class="d">firstmate nimmt den nächsten Schritt aus PLAN.md.</span></li>
