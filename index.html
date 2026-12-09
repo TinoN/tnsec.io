@@ -9,6 +9,87 @@
     h1 { font-size: 1.6rem; }
     h2 { font-size: 1.2rem; }
     a { color: #0645ad; }
+
+    /* Dark mode for the whole page */
+    :root { color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #ddd; }
+      a { color: #8ab4f8; }
+    }
+
+    /* Section "So arbeite ich": only what the functions need */
+    #arbeitsweise {
+      --claude-bg: #d4e8fb; --claude-bd: #6f9fd0;
+      --du-bg: #fff;        --du-bd: #888;
+      --netz-bg: #ffdcc2;   --netz-bd: #d09562;
+      --warn: #c25e00;
+      --box-text: #222;
+    }
+    @media (prefers-color-scheme: dark) {
+      #arbeitsweise {
+        --claude-bg: #1e3a56; --claude-bd: #5b8fc4;
+        --du-bg: #1b1b1b;     --du-bd: #888;
+        --netz-bg: #5a3a22;   --netz-bd: #b9824f;
+        --warn: #ffb454;
+        --box-text: #eee;
+      }
+    }
+    .jsonly { display: none; }
+    .js .jsonly { display: block; }
+    .js #fallback { display: none; }
+
+    .step { border: 1px solid var(--du-bd); background: var(--du-bg); color: var(--box-text); transition: opacity .25s; }
+    .step[data-who="claude"] { background: var(--claude-bg); border-color: var(--claude-bd); }
+    .step[data-who="netz"]   { background: var(--netz-bg);   border-color: var(--netz-bd); }
+    #fallback li { padding: .1rem .5rem; margin: .3rem 0; list-style-position: inside; }
+    #arbeitsweise[data-filter="claude"] .step:not([data-who="claude"]),
+    #arbeitsweise[data-filter="du"] .step:not([data-who="du"]),
+    #arbeitsweise[data-filter="netz"] .step:not([data-who="netz"]) { opacity: .3; }
+
+    .legend button[aria-pressed="true"] { outline: 2px solid; outline-offset: 2px; }
+    .legend .step { display: inline-block; padding: 0 .5rem; margin-right: .5rem; font: inherit; cursor: pointer; }
+
+    .steps { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .5rem; align-items: start;
+             grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); counter-reset: s; }
+    .steps > li { counter-increment: s; animation: enter .3s ease-out; }
+    .steps button { all: unset; box-sizing: border-box; display: block; width: 100%; padding: .4rem .5rem; cursor: pointer; }
+    .steps button:focus-visible { outline: 2px solid; outline-offset: -2px; }
+    .steps .t::before { content: counter(s) ". "; }
+    .steps .t { font-weight: bold; }
+    .steps .who { display: block; font-size: .85rem; }
+    .steps .d { padding: 0 .5rem .5rem; font-size: .95rem; }
+    @keyframes enter { from { opacity: 0; transform: translateY(-.4rem); } }
+
+    .loop { border: 1px dashed; padding: .5rem; margin: .5rem 0; }
+    .loop > .steps { margin-top: 0; }
+    .loop .back { text-align: center; font-size: .9rem; }
+    @media (min-width: 60rem) {
+      #arbeitsweise .wide { width: min(70rem, calc(100vw - 3rem)); position: relative; left: 50%; transform: translateX(-50%); }
+    }
+
+    .play { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; }
+    .mini { position: relative; list-style: none; margin: 0; padding: 0 0 0 1.6rem; }
+    .mini li { margin: .3rem 0; padding: .2rem .5rem; }
+    .mini li.active { outline: 2px solid; }
+    .dot { position: absolute; left: .3rem; top: 0; width: .8rem; height: .8rem; border-radius: 50%; background: var(--warn); transition: top .5s; display: none; }
+    .term { background: #1b1b1b; color: #e6e6e6; border: 1px solid #888; padding: .5rem; margin: 0; min-height: 11rem; font-size: .9rem; white-space: pre-wrap; }
+    .term .red { color: #ff9a8f; }
+    .term .green { color: #8fe38f; }
+    .term .cmd { color: #9ecbff; }
+    .termnote { font-size: .9rem; margin: 0 0 .3rem; }
+
+    .ctx .bar { position: relative; height: 1.4rem; border: 1px solid var(--du-bd); }
+    .ctx .fill { height: 100%; width: 0; background: var(--claude-bd); transition: width .4s; }
+    .ctx .fill.warn { background: var(--warn); }
+    .ctx .mark { position: absolute; left: 60%; top: -.2rem; bottom: -.2rem; border-left: 2px solid; font-size: .8rem; }
+    .ctx .mark span { position: absolute; top: 100%; left: .2rem; }
+    .ctx { margin-bottom: 1.5rem; }
+    .ctx .msg { margin-top: 1.2rem; min-height: 3rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .steps > li { animation: none; }
+      .step, .dot, .ctx .fill { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -28,5 +109,304 @@
   <ul>
     <li><a href="https://github.com/TinoN/fit100-companion/releases/tag/v1.0.0">APK for Local app for "Decathlon Fit100 M watch"</a></li>
   </ul>
+  <h2>So arbeite ich</h2>
+  <section id="arbeitsweise" aria-label="So arbeite ich">
+    <p>So entwickle ich Software mit Claude Code: einmal sauber planen und ein Prüfnetz aus Tests bauen, dann Schritt für Schritt in frischen Sitzungen umsetzen. Ich lese die Tests, den Code prüft das Netz. Es gibt zwei Varianten: schlank ohne Zusatzwerkzeuge oder mit firstmate, das die Schritte an getrennte Agenten verteilt.</p>
+
+    <details>
+      <summary>Begriffe</summary>
+      <dl>
+        <dt>Claude Code</dt><dd>KI-Programmierwerkzeug von Anthropic im Terminal.</dd>
+        <dt>Opus</dt><dd>Das Claude-Modell, das ich für Planung und knifflige Stellen nutze.</dd>
+        <dt>firstmate</dt><dd>Werkzeug, das Aufgaben an Claude-Agenten (Worker) verteilt und deren Stand sichert.</dd>
+        <dt>no-mistakes</dt><dd>Automatische Prüfung vor dem Ausliefern: Code-Review, Tests, Doku, Lint, dann Pull Request.</dd>
+        <dt>newproj</dt><dd>Mein eigenes Skript, das ein neues Projekt mit Grundgerüst anlegt.</dd>
+        <dt><code>make check</code></dt><dd>Ein Befehl, der Tests, Linter und Typprüfung zusammen ausführt.</dd>
+        <dt><code>/sichern</code>, <code>/stow</code>, <code>/clear</code></dt><dd>Stand für die nächste Sitzung festhalten bzw. den Gesprächsverlauf leeren.</dd>
+      </dl>
+    </details>
+
+    <h3>Ablauf-Explorer</h3>
+    <fieldset class="jsonly" id="switch">
+      <legend>Variante</legend>
+      <label><input type="radio" name="variant" value="ohne" checked> ohne firstmate</label>
+      <label><input type="radio" name="variant" value="mit"> mit firstmate</label>
+    </fieldset>
+    <p class="jsonly" id="sub" aria-live="polite"></p>
+    <div class="legend jsonly" role="group" aria-label="Wer macht was? Ein Klick hebt nur diese Schritte hervor.">
+      <p>Wer macht was? Ein Klick hebt nur diese Schritte hervor, ein zweiter Klick hebt es auf.</p>
+      <button type="button" class="step" data-who="claude" aria-pressed="false">Claude arbeitet</button>
+      <button type="button" class="step" data-who="du" aria-pressed="false">Du bist dran</button>
+      <button type="button" class="step" data-who="netz" aria-pressed="false">Prüfnetz</button>
+    </div>
+    <div class="wide jsonly" id="explorer"></div>
+
+    <div id="fallback">
+      <div id="v-ohne">
+        <h3>Ablauf ohne firstmate</h3>
+        <p class="sub">Opus 5.5, ein Agent zur Zeit. Jeder Arbeitsschritt bekommt eine frische Sitzung; die Übergabe steht in HANDOFF.md, nicht im Gespräch. Schlank und sparsam.</p>
+        <div data-sec="einmal"><h4>Einmal pro Projekt</h4><ol>
+          <li data-who="du"><strong class="t">Projekt anlegen</strong> <em class="w">(Du)</em>: <span class="d"><code>newproj &lt;name&gt; --ohne-firstmate</code>. Git, Makefile, CLAUDE.md. Kein GitHub, kein firstmate.</span></li>
+          <li data-who="claude"><strong class="t">Mit Opus planen</strong> <em class="w">(Claude)</em>: <span class="d">Ziel, Meilensteine und Abnahmekriterien in PLAN.md. Du gibst sie frei.</span></li>
+          <li data-who="netz"><strong class="t">Prüfnetz einrichten</strong> <em class="w">(Prüfnetz)</em>: <span class="d">Eigene, frische Sitzung: Testwerkzeug, Linter, Typen hinter <code>make check</code>. Fertig, wenn es läuft.</span></li>
+        </ol></div>
+        <div data-sec="schritt"><h4>Jeder Arbeitsschritt (Schleife)</h4><ol>
+          <li data-who="claude"><strong class="t">Sitzung starten</strong> <em class="w">(Claude)</em>: <span class="d">„Lies HANDOFF.md“, dann den nächsten Schritt aus PLAN.md nehmen.</span></li>
+          <li data-who="claude"><strong class="t">Tests schreiben</strong> <em class="w">(Claude)</em>: <span class="d">Aus den Abnahmekriterien. Sie laufen zunächst rot.</span></li>
+          <li data-who="du"><strong class="t">Tests lesen</strong> <em class="w">(Du)</em>: <span class="d">Testnamen und Erwartungen: Prüfen sie, was gewollt ist?</span></li>
+          <li data-who="claude"><strong class="t">Umsetzen</strong> <em class="w">(Claude)</em>: <span class="d">Bis <code>make check</code> grün ist. Tests werden nicht geändert.</span></li>
+          <li data-who="du"><strong class="t">Abschließen</strong> <em class="w">(Du)</em>: <span class="d">Diff ansehen, Commit, <code>/sichern</code> (hakt PLAN.md ab), <code>/clear</code>.</span></li>
+        </ol><p>Danach: nächster Schritt.</p></div>
+        <div data-sec="meilenstein"><h4>Am Meilenstein</h4><ol>
+          <li data-who="du"><strong class="t">Selbst ausprobieren</strong> <em class="w">(Du)</em>: <span class="d">Simulator, Browser, die wichtigsten Abläufe von Hand.</span></li>
+          <li data-who="claude"><strong class="t">Festhalten</strong> <em class="w">(Claude)</em>: <span class="d">Version taggen, nächsten Meilenstein in PLAN.md schärfen.</span></li>
+        </ol></div>
+        <div data-sec="regeln"><h4>Regeln</h4><ul>
+          <li>Opus für Planung und knifflige Stellen.</li>
+          <li>Eine Aufgabe pro Sitzung; ab etwa 60 % Kontext <code>/sichern</code>.</li>
+          <li>Nacheinander statt parallel: ein Agent zur Zeit.</li>
+          <li>Große Brocken früh im Wochenlimit einplanen.</li>
+          <li>Tests liest du selbst, den Code prüft das Netz.</li>
+        </ul></div>
+        <div data-sec="stand"><h4>Wo der Stand liegt</h4><ul>
+          <li>PLAN.md: Ziel, Meilensteine, Abnahmekriterien; Erledigtes abgehakt.</li>
+          <li>CLAUDE.md: feste Regeln für das Projekt.</li>
+          <li>HANDOFF.md: aktueller Stand für die nächste Sitzung, von <code>/sichern</code> gepflegt.</li>
+        </ul></div>
+      </div>
+
+      <div id="v-mit">
+        <h3>Ablauf mit firstmate</h3>
+        <p class="sub">Opus 5.5, ein Worker zur Zeit. firstmate verteilt die Schritte; Tests und Code schreiben getrennte Worker, damit niemand seine eigenen Tests passend macht. Ausgeliefert wird nur am Meilenstein, durch no-mistakes.</p>
+        <div data-sec="einmal"><h4>Einmal pro Projekt</h4><ol>
+          <li data-who="du"><strong class="t">Projekt anlegen</strong> <em class="w">(Du)</em>: <span class="d"><code>newproj &lt;name&gt;</code>. Git, privates GitHub-Repo, Makefile, CLAUDE.md, no-mistakes-Konfig.</span></li>
+          <li data-who="claude"><strong class="t">Mit Opus planen</strong> <em class="w">(Claude)</em>: <span class="d">Ziel, Meilensteine und Abnahmekriterien in PLAN.md. Du gibst sie frei.</span></li>
+          <li data-who="netz"><strong class="t">Prüfnetz einrichten</strong> <em class="w">(Prüfnetz)</em>: <span class="d">Eigener Worker: Testwerkzeug, Linter, Typen hinter <code>make check</code>.</span></li>
+          <li data-who="du"><strong class="t">firstmate einrichten</strong> <em class="w">(Du)</em>: <span class="d"><code>fm</code>, Modus <code>local-only</code>. Sagen: erst Tests, nach Freigabe die Umsetzung.</span></li>
+        </ol></div>
+        <div data-sec="schritt"><h4>Jeder Arbeitsschritt (Schleife)</h4><ol>
+          <li data-who="claude"><strong class="t">Aufgabe vergeben</strong> <em class="w">(Claude)</em>: <span class="d">firstmate nimmt den nächsten Schritt aus PLAN.md.</span></li>
+          <li data-who="claude"><strong class="t">Tests schreiben</strong> <em class="w">(Claude)</em>: <span class="d">Worker A, aus den Abnahmekriterien. Sie laufen zunächst rot.</span></li>
+          <li data-who="du"><strong class="t">Tests lesen</strong> <em class="w">(Du)</em>: <span class="d">Testnamen und Erwartungen: Prüfen sie, was gewollt ist?</span></li>
+          <li data-who="claude"><strong class="t">Umsetzen</strong> <em class="w">(Claude)</em>: <span class="d">Worker B, bis <code>make check</code> grün ist. Tests sind tabu.</span></li>
+          <li data-who="claude"><strong class="t">Abschließen</strong> <em class="w">(Claude)</em>: <span class="d">firstmate führt lokal zusammen. Ab etwa 60 % Kontext: <code>/stow</code>, <code>/clear</code>.</span></li>
+        </ol><p>Danach: nächster Schritt.</p></div>
+        <div data-sec="meilenstein"><h4>Am Meilenstein</h4><ol>
+          <li data-who="du"><strong class="t">Selbst ausprobieren</strong> <em class="w">(Du)</em>: <span class="d">Simulator, Browser, die wichtigsten Abläufe von Hand.</span></li>
+          <li data-who="du"><strong class="t">Ausliefern lassen</strong> <em class="w">(Du)</em>: <span class="d">„Meilenstein ausliefern“. Beim ersten Mal richtet firstmate no-mistakes ein.</span></li>
+          <li data-who="netz"><strong class="t">no-mistakes prüft</strong> <em class="w">(Prüfnetz)</em>: <span class="d">Prüft den ganzen Meilenstein: Code-Review, Tests, Doku, Lint. Dann Pull Request.</span></li>
+          <li data-who="du"><strong class="t">Befunde entscheiden</strong> <em class="w">(Du)</em>: <span class="d">Freigeben, korrigieren lassen oder überspringen.</span></li>
+          <li data-who="claude"><strong class="t">Abschließen</strong> <em class="w">(Claude)</em>: <span class="d">firstmate mergt den PR, holt <code>main</code> zurück, taggt die Version.</span></li>
+        </ol></div>
+        <div data-sec="regeln"><h4>Regeln</h4><ul>
+          <li>Opus für Planung und knifflige Stellen.</li>
+          <li>Eine Aufgabe pro Sitzung; ab etwa 60 % Kontext <code>/stow</code>.</li>
+          <li>Ein Worker zur Zeit, nicht parallel.</li>
+          <li>Große Brocken früh im Wochenlimit einplanen.</li>
+          <li>no-mistakes kostet Kontingent: wenige, runde Meilensteine.</li>
+          <li>Tests liest du selbst, den Code prüft das Netz.</li>
+        </ul></div>
+        <div data-sec="stand"><h4>Wo der Stand liegt</h4><ul>
+          <li>PLAN.md: Ziel, Meilensteine, Abnahmekriterien; Erledigtes abgehakt.</li>
+          <li>CLAUDE.md: feste Regeln für das Projekt.</li>
+          <li>Makefile: die Prüfbefehle für <code>make check</code> und no-mistakes.</li>
+          <li>firstmate hält seinen Stand selbst; <code>/stow</code> sichert ihn vor <code>/clear</code>.</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="jsonly" id="playbox">
+      <h3>Einen Arbeitsschritt durchspielen</h3>
+      <p><button type="button" id="play">Abspielen</button> Gespielt wird der Arbeitsschritt der oben gewählten Variante.</p>
+      <div class="play">
+        <ol class="mini" id="mini" aria-label="Schritte der Schleife"><li class="dot" aria-hidden="true" style="list-style:none"></li></ol>
+        <div>
+          <p class="termnote">Vereinfachte Darstellung, keine echte Ausgabe.</p>
+          <pre class="term" id="term" role="log" aria-label="Nachgebautes Terminal (vereinfachte Darstellung)"></pre>
+        </div>
+      </div>
+    </div>
+
+    <h3>Warum frische Sitzungen?</h3>
+    <p>Mit jedem Arbeitsschritt füllt sich der Kontext einer Sitzung. Deshalb gilt: eine Aufgabe pro Sitzung. Ab etwa 60 % Kontext sichern (<code>/sichern</code> bzw. <code>/stow</code>) und mit <code>/clear</code> leeren.</p>
+    <div class="ctx jsonly" id="ctx">
+      <p>Schematisch, keine echten Messwerte.</p>
+      <div class="bar" role="img" aria-label="Kontext-Balken, schematisch; Markierung bei 60 %"><div class="fill" id="fill"></div><div class="mark"><span>60 %</span></div></div>
+      <p class="msg" id="ctxmsg" role="status"></p>
+      <button type="button" id="ctxadd">Arbeitsschritt abschließen</button>
+      <button type="button" id="ctxclear">/sichern bzw. /stow, dann /clear</button>
+    </div>
+
+    <div class="jsonly" id="bottom">
+      <h3>Regeln <small id="vl1"></small></h3>
+      <ul id="rules"></ul>
+      <h3>Wo der Stand liegt <small id="vl2"></small></h3>
+      <ul id="stand"></ul>
+    </div>
+
+    <h3>Zum Ausdrucken</h3>
+    <ul>
+      <li><a href="Ablauf-ohne-firstmate.pdf">Ablauf ohne firstmate (PDF)</a></li>
+      <li><a href="Ablauf-mit-firstmate.pdf">Ablauf mit firstmate (PDF)</a></li>
+    </ul>
+  </section>
+  <script>
+  (function () {
+    var root = document.getElementById('arbeitsweise');
+    document.documentElement.classList.add('js');
+    var WHO = { claude: 'Claude', du: 'Du', netz: 'Prüfnetz' };
+    var SECS = [['einmal', 'Einmal pro Projekt'], ['schritt', 'Jeder Arbeitsschritt'], ['meilenstein', 'Am Meilenstein']];
+    var NAMES = { ohne: 'ohne firstmate', mit: 'mit firstmate' };
+    var data = {};
+    ['ohne', 'mit'].forEach(function (id) {
+      var el = document.getElementById('v-' + id);
+      var v = { sub: el.querySelector('.sub').innerHTML, secs: {} };
+      SECS.forEach(function (s) {
+        v.secs[s[0]] = Array.prototype.map.call(el.querySelectorAll('[data-sec="' + s[0] + '"] li'), function (li) {
+          var t = li.querySelector('.t').textContent, d = li.querySelector('.d').innerHTML;
+          return { who: li.dataset.who, t: t, d: d, key: s[0] + '|' + t + '|' + d };
+        });
+      });
+      v.rules = el.querySelector('[data-sec="regeln"] ul').innerHTML;
+      v.stand = el.querySelector('[data-sec="stand"] ul').innerHTML;
+      data[id] = v;
+    });
+    var cur = 'ohne', uid = 0;
+
+    /* Explorer */
+    var explorer = document.getElementById('explorer'), lists = {};
+    SECS.forEach(function (s) {
+      var div = document.createElement('div'), h = document.createElement('h4'), ol = document.createElement('ol');
+      h.textContent = s[1]; ol.className = 'steps'; ol.setAttribute('aria-label', s[1]);
+      div.appendChild(h);
+      if (s[0] === 'schritt') {
+        var loop = document.createElement('div'), back = document.createElement('div');
+        loop.className = 'loop'; back.className = 'back'; back.textContent = '↺ nächster Schritt: zurück zu Schritt 1';
+        loop.appendChild(ol); loop.appendChild(back); div.appendChild(loop);
+      } else div.appendChild(ol);
+      explorer.appendChild(div); lists[s[0]] = ol;
+    });
+    function make(item) {
+      var li = document.createElement('li'), b = document.createElement('button'), p = document.createElement('div'), id = 'd' + (++uid);
+      li.className = 'step'; li.dataset.who = item.who; li.dataset.key = item.key;
+      b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id);
+      b.innerHTML = '<span class="t"></span><span class="who"></span>';
+      b.firstChild.textContent = item.t; b.lastChild.textContent = WHO[item.who];
+      p.id = id; p.className = 'd'; p.hidden = true; p.innerHTML = item.d;
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') === 'true';
+        b.setAttribute('aria-expanded', String(!open)); p.hidden = open;
+      });
+      li.appendChild(b); li.appendChild(p);
+      return li;
+    }
+    function reconcile(ol, items) {
+      var old = {};
+      Array.prototype.forEach.call(ol.children, function (li) { old[li.dataset.key] = li; });
+      items.forEach(function (it, i) {
+        var li = old[it.key]; delete old[it.key];
+        if (!li) li = make(it);
+        if (ol.children[i] !== li) ol.insertBefore(li, ol.children[i] || null);
+      });
+      Object.keys(old).forEach(function (k) { ol.removeChild(old[k]); });
+    }
+
+    /* Play */
+    var TERM = {
+      ohne: [
+        [['> Lies HANDOFF.md', 'cmd'], ['Nächster Schritt aus PLAN.md gewählt.']],
+        [['> Tests schreiben', 'cmd'], ['3 Tests fehlgeschlagen', 'red'], ['Rot, wie gewollt.']],
+        [['> Du liest die Tests', 'cmd'], ['Testnamen und Erwartungen passen: weiter.']],
+        [['> Umsetzen (Tests bleiben unverändert)', 'cmd'], ['make check: noch nicht grün', 'red'], ['make check: alles grün', 'green']],
+        [['> Diff ansehen, Commit', 'cmd'], ['/sichern: PLAN.md abgehakt'], ['/clear', 'cmd']]
+      ],
+      mit: [
+        [['> firstmate: nächster Schritt aus PLAN.md', 'cmd']],
+        [['> Worker A: Tests schreiben', 'cmd'], ['3 Tests fehlgeschlagen', 'red'], ['Rot, wie gewollt.']],
+        [['> Du liest die Tests', 'cmd'], ['Testnamen und Erwartungen passen: weiter.']],
+        [['> Worker B: umsetzen (Tests sind tabu)', 'cmd'], ['make check: noch nicht grün', 'red'], ['make check: alles grün', 'green']],
+        [['> firstmate: lokal zusammengeführt', 'cmd'], ['/stow', 'cmd'], ['/clear', 'cmd']]
+      ]
+    };
+    var mini = document.getElementById('mini'), dot = mini.querySelector('.dot'), term = document.getElementById('term'),
+        playBtn = document.getElementById('play'), timers = [], playing = false;
+    function stop() {
+      timers.forEach(clearTimeout); timers = []; playing = false;
+      term.textContent = ''; dot.style.display = 'none';
+      Array.prototype.forEach.call(mini.querySelectorAll('li.step'), function (l) { l.classList.remove('active'); });
+      playBtn.textContent = 'Abspielen';
+    }
+    function renderMini() {
+      Array.prototype.slice.call(mini.querySelectorAll('li.step')).forEach(function (l) { mini.removeChild(l); });
+      data[cur].secs.schritt.forEach(function (it, i) {
+        var li = document.createElement('li');
+        li.className = 'step'; li.dataset.who = it.who; li.textContent = (i + 1) + '. ' + it.t + ' (' + WHO[it.who] + ')';
+        mini.appendChild(li);
+      });
+    }
+    function line(txt, cls) {
+      var s = document.createElement('span');
+      if (cls) s.className = cls;
+      s.textContent = txt + '\n'; term.appendChild(s);
+    }
+    function run() {
+      if (playing) { stop(); return; }
+      stop(); playing = true; playBtn.textContent = 'Stopp';
+      var script = TERM[cur], items = mini.querySelectorAll('li.step'), t = 0;
+      script.forEach(function (lines, i) {
+        timers.push(setTimeout(function () {
+          Array.prototype.forEach.call(items, function (l, j) { l.classList.toggle('active', j === i); });
+          dot.style.display = 'block';
+          dot.style.top = (items[i].offsetTop + items[i].offsetHeight / 2 - dot.offsetHeight / 2) + 'px';
+        }, t));
+        lines.forEach(function (ln, k) { timers.push(setTimeout(function () { line(ln[0], ln[1]); }, t + 500 + k * 700)); });
+        t += 500 + lines.length * 700 + 600;
+      });
+      timers.push(setTimeout(function () { playing = false; playBtn.textContent = 'Nochmal abspielen'; }, t));
+    }
+    playBtn.addEventListener('click', run);
+
+    /* Switch */
+    function show(v) {
+      cur = v; stop();
+      document.getElementById('sub').innerHTML = data[v].sub;
+      SECS.forEach(function (s) { reconcile(lists[s[0]], data[v].secs[s[0]]); });
+      renderMini();
+      document.getElementById('rules').innerHTML = data[v].rules;
+      document.getElementById('stand').innerHTML = data[v].stand;
+      document.getElementById('vl1').textContent = document.getElementById('vl2').textContent = '(' + NAMES[v] + ')';
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('#switch input'), function (r) {
+      r.addEventListener('change', function () { if (r.checked) show(r.value); });
+    });
+    show(document.querySelector('#switch input:checked').value);
+
+    /* Legend filter */
+    var btns = document.querySelectorAll('.legend button');
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener('click', function () {
+        var on = b.getAttribute('aria-pressed') !== 'true';
+        Array.prototype.forEach.call(btns, function (o) { o.setAttribute('aria-pressed', 'false'); });
+        if (on) { b.setAttribute('aria-pressed', 'true'); root.dataset.filter = b.dataset.who; }
+        else delete root.dataset.filter;
+      });
+    });
+
+    /* Context bar */
+    var lvl = 0, fill = document.getElementById('fill'), msg = document.getElementById('ctxmsg'),
+        add = document.getElementById('ctxadd');
+    function ctx() {
+      fill.style.width = (lvl * 20) + '%';
+      fill.classList.toggle('warn', lvl >= 3);
+      add.disabled = lvl >= 5;
+      msg.textContent = lvl === 0 ? 'Neue Sitzung: der Balken ist leer.'
+        : lvl < 3 ? 'Der Balken füllt sich mit jedem Arbeitsschritt.'
+        : 'Ab etwa 60 %: jetzt sichern (/sichern bzw. /stow) und mit /clear leeren. Eine Aufgabe pro Sitzung.';
+    }
+    add.addEventListener('click', function () { if (lvl < 5) { lvl++; ctx(); } });
+    document.getElementById('ctxclear').addEventListener('click', function () { lvl = 0; ctx(); });
+    ctx();
+  })();
+  </script>
 </body>
 </html>
