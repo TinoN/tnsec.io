@@ -33,6 +33,11 @@
         --box-text: #eee;
       }
     }
+    #switch { border: 1px solid var(--du-bd); border-radius: 6px; padding: .4rem .8rem .6rem; margin: 1rem 0; }
+    #switch label { display: inline-block; margin-right: 1rem; cursor: pointer; }
+    #switch input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    #arbeitsweise:has(#switch input[value="ohne"]:checked) #v-mit,
+    #arbeitsweise:has(#switch input[value="mit"]:checked) #v-ohne { display: none; }
     #ablauf h4 { margin: 1.2rem 0 .5rem; }
     #ablauf ul { margin: 0; padding-left: 1.5rem; }
     #ablauf ul li { margin: .3rem 0; }
@@ -114,6 +119,11 @@
     </details>
 
     <div id="ablauf">
+      <fieldset id="switch">
+        <legend>Variante</legend>
+        <label><input type="radio" name="variant" value="ohne" checked> ohne firstmate</label>
+        <label><input type="radio" name="variant" value="mit"> mit firstmate</label>
+      </fieldset>
       <p class="legend">Wer macht was? <span class="step" data-who="claude">Claude arbeitet</span> <span class="step" data-who="du">Du bist dran</span> <span class="step" data-who="netz">Prüfnetz</span></p>
       <div id="v-ohne">
         <h3>Ablauf ohne firstmate</h3>
