@@ -17,10 +17,64 @@
       a { color: #8ab4f8; }
     }
 
-    /* Section "So arbeite ich" */
-    #fallback h4 { margin: 1.2rem 0 .3rem; }
-    #fallback ol, #fallback ul { margin: 0; padding-left: 1.5rem; }
-    #fallback li { margin: .3rem 0; }
+    /* Section "So arbeite ich": flow diagrams in plain HTML and CSS */
+    #arbeitsweise {
+      --claude-bg: #d4e8fb; --claude-bd: #6f9fd0;
+      --du-bg: #fff;        --du-bd: #888;
+      --netz-bg: #ffdcc2;   --netz-bd: #d09562;
+      --box-text: #222;
+      --gap: 1.3rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      #arbeitsweise {
+        --claude-bg: #1e3a56; --claude-bd: #5b8fc4;
+        --du-bg: #1b1b1b;     --du-bd: #888;
+        --netz-bg: #5a3a22;   --netz-bd: #b9824f;
+        --box-text: #eee;
+      }
+    }
+    #ablauf h4 { margin: 1.2rem 0 .5rem; }
+    #ablauf ul { margin: 0; padding-left: 1.5rem; }
+    #ablauf ul li { margin: .3rem 0; }
+
+    .step { border-radius: 6px; border: 1px solid var(--du-bd); background: var(--du-bg); color: var(--box-text); }
+    .step[data-who="claude"] { background: var(--claude-bg); border-color: var(--claude-bd); }
+    .step[data-who="netz"]   { background: var(--netz-bg);   border-color: var(--netz-bd); }
+    .legend { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; }
+    .legend .step { padding: 0 .5rem; }
+
+    .steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--gap); counter-reset: step; }
+    .steps > li { position: relative; padding: .4rem .5rem .5rem; overflow-wrap: break-word; counter-increment: step; }
+    .steps > li + li::before { content: "↓" / ""; position: absolute; left: .1rem; top: calc(-1 * var(--gap)); width: 1rem; line-height: var(--gap); text-align: center; font-size: 1.1rem; color: var(--box-text); }
+    .steps .t { display: block; font-weight: bold; }
+    .steps .t::before { content: counter(step) ". "; }
+    .steps .w { display: block; font-size: .85rem; font-style: normal; }
+    .steps .d { display: block; margin-top: .3rem; font-size: .95rem; }
+
+    .loop { position: relative; padding-right: 2.4rem; }
+    .back { position: absolute; color: var(--box-text); font-size: .85rem; }
+    .back .line { position: absolute; inset: 0; border: 1.5px solid; }
+    .back .tip { position: absolute; font-size: .8rem; line-height: 1; }
+    .back .tip::before { content: "◀" / ""; }
+    .back .cap { position: absolute; background: Canvas; padding: 0 .4rem; white-space: nowrap; }
+    .back { right: .4rem; top: 1.2rem; bottom: 1.6rem; width: 1.6rem; }
+    .back .line { border-left: 0; border-radius: 0 14px 14px 0; }
+    .back .tip { left: -.35rem; top: 0; transform: translateY(-50%); }
+    .back .cap { left: 100%; top: 50%; transform: translate(-50%, -50%) rotate(180deg); writing-mode: vertical-rl; }
+
+    @media (min-width: 44rem) {
+      .steps { flex-direction: row; align-items: stretch; }
+      .steps > li { flex: 1 1 0; min-width: 0; font-size: .78rem; }
+      .steps > li + li::before { content: "→" / ""; left: calc(-1 * var(--gap)); top: .3rem; width: var(--gap); }
+      .steps .w { font-size: .75rem; }
+      .steps .d { font-size: .78rem; }
+      .loop { padding-right: 0; }
+      .back { position: relative; inset: auto; width: auto; height: 2.4rem; margin: 0 calc((100% - 4 * var(--gap)) / 10); }
+      .back .line { border: 1.5px solid; border-top: 0; border-radius: 0 0 14px 14px; }
+      .back .tip { left: 0; top: 0; transform: translate(-50%, -15%); }
+      .back .tip::before { content: "▲" / ""; }
+      .back .cap { left: 50%; top: 100%; transform: translate(-50%, -50%); writing-mode: horizontal-tb; }
+    }
   </style>
 </head>
 <body>
@@ -59,34 +113,36 @@
       </dl>
     </details>
 
-    <div id="fallback">
+    <div id="ablauf">
+      <p class="legend">Wer macht was? <span class="step" data-who="claude">Claude arbeitet</span> <span class="step" data-who="du">Du bist dran</span> <span class="step" data-who="netz">Prüfnetz</span></p>
       <div id="v-ohne">
         <h3>Ablauf ohne firstmate</h3>
-        <p class="sub">Es arbeitet immer nur ein Agent (Opus 5.5). Jeder Arbeitsschritt beginnt in einer neuen Sitzung. Was die nächste Sitzung wissen muss, steht in HANDOFF.md, nicht im Gesprächsverlauf. Schlank und sparsam.</p>
-        <div data-sec="einmal"><h4>Einmal pro Projekt</h4><ol>
-          <li data-who="du"><strong class="t">Projekt anlegen</strong> <em class="w">(Du)</em>: <span class="d"><code>newproj &lt;name&gt; --ohne-firstmate</code> legt Git, Makefile und CLAUDE.md an. Kein GitHub, kein firstmate.</span></li>
-          <li data-who="claude"><strong class="t">Mit Opus planen</strong> <em class="w">(Claude)</em>: <span class="d">Ziel, Meilensteine und Abnahmekriterien kommen in PLAN.md. Du gibst sie frei.</span></li>
-          <li data-who="netz"><strong class="t">Prüfnetz einrichten</strong> <em class="w">(Prüfnetz)</em>: <span class="d">In einer eigenen, neuen Sitzung: Testwerkzeug, Linter und Typprüfung, alles hinter <code>make check</code>. Fertig, sobald es läuft.</span></li>
+        <p>Es arbeitet immer nur ein Agent (Opus 5.5). Jeder Arbeitsschritt beginnt in einer neuen Sitzung. Was die nächste Sitzung wissen muss, steht in HANDOFF.md, nicht im Gesprächsverlauf. Schlank und sparsam.</p>
+        <div><h4>Einmal pro Projekt</h4><ol class="steps" role="list">
+          <li class="step" data-who="du"><span class="t">Projekt anlegen</span> <span class="w">Du</span> <span class="d"><code>newproj &lt;name&gt; --ohne-firstmate</code> legt Git, Makefile und CLAUDE.md an. Kein GitHub, kein firstmate.</span></li>
+          <li class="step" data-who="claude"><span class="t">Mit Opus planen</span> <span class="w">Claude</span> <span class="d">Ziel, Meilensteine und Abnahme&shy;kriterien kommen in PLAN.md. Du gibst sie frei.</span></li>
+          <li class="step" data-who="netz"><span class="t">Prüfnetz einrichten</span> <span class="w">Prüfnetz</span> <span class="d">In einer eigenen, neuen Sitzung: Testwerkzeug, Linter und Typprüfung, alles hinter <code>make check</code>. Fertig, sobald es läuft.</span></li>
         </ol></div>
-        <div data-sec="schritt"><h4>Jeder Arbeitsschritt (Schleife)</h4><ol>
-          <li data-who="claude"><strong class="t">Sitzung starten</strong> <em class="w">(Claude)</em>: <span class="d">„Lies HANDOFF.md“, dann den nächsten Schritt aus PLAN.md angehen.</span></li>
-          <li data-who="claude"><strong class="t">Tests schreiben</strong> <em class="w">(Claude)</em>: <span class="d">Nach den Abnahmekriterien. Zunächst schlagen sie fehl (rot).</span></li>
-          <li data-who="du"><strong class="t">Tests lesen</strong> <em class="w">(Du)</em>: <span class="d">Testnamen und Erwartungen ansehen: Prüfen sie das, was gewollt ist?</span></li>
-          <li data-who="claude"><strong class="t">Umsetzen</strong> <em class="w">(Claude)</em>: <span class="d">So lange, bis <code>make check</code> grün ist. An den Tests wird nichts geändert.</span></li>
-          <li data-who="du"><strong class="t">Abschließen</strong> <em class="w">(Du)</em>: <span class="d">Diff ansehen, committen, <code>/sichern</code> (hakt den Schritt in PLAN.md ab), dann <code>/clear</code>.</span></li>
-        </ol><p>Danach: nächster Schritt.</p></div>
-        <div data-sec="meilenstein"><h4>Am Meilenstein</h4><ol>
-          <li data-who="du"><strong class="t">Selbst ausprobieren</strong> <em class="w">(Du)</em>: <span class="d">Im Simulator oder Browser die wichtigsten Abläufe von Hand durchgehen.</span></li>
-          <li data-who="claude"><strong class="t">Festhalten</strong> <em class="w">(Claude)</em>: <span class="d">Version taggen und den nächsten Meilenstein in PLAN.md genauer fassen.</span></li>
+        <div><h4>Jeder Arbeitsschritt (Schleife)</h4><div class="loop"><ol class="steps" role="list">
+          <li class="step" data-who="claude"><span class="t">Sitzung starten</span> <span class="w">Claude</span> <span class="d">„Lies HANDOFF.md“, dann den nächsten Schritt aus PLAN.md angehen.</span></li>
+          <li class="step" data-who="claude"><span class="t">Tests schreiben</span> <span class="w">Claude</span> <span class="d">Nach den Abnahme&shy;kriterien. Zunächst schlagen sie fehl (rot).</span></li>
+          <li class="step" data-who="du"><span class="t">Tests lesen</span> <span class="w">Du</span> <span class="d">Testnamen und Erwartungen ansehen: Prüfen sie das, was gewollt ist?</span></li>
+          <li class="step" data-who="claude"><span class="t">Umsetzen</span> <span class="w">Claude</span> <span class="d">So lange, bis <code>make check</code> grün ist. An den Tests wird nichts geändert.</span></li>
+          <li class="step" data-who="du"><span class="t">Abschließen</span> <span class="w">Du</span> <span class="d">Diff ansehen, committen, <code>/sichern</code> (hakt den Schritt in PLAN.md ab), dann <code>/clear</code>.</span></li>
+        </ol>
+          <div class="back"><span class="line" aria-hidden="true"></span><span class="tip" aria-hidden="true"></span><span class="cap">nächster Schritt</span></div></div></div>
+        <div><h4>Am Meilenstein</h4><ol class="steps" role="list">
+          <li class="step" data-who="du"><span class="t">Selbst ausprobieren</span> <span class="w">Du</span> <span class="d">Im Simulator oder Browser die wichtigsten Abläufe von Hand durchgehen.</span></li>
+          <li class="step" data-who="claude"><span class="t">Festhalten</span> <span class="w">Claude</span> <span class="d">Version taggen und den nächsten Meilenstein in PLAN.md genauer fassen.</span></li>
         </ol></div>
-        <div data-sec="regeln"><h4>Regeln</h4><ul>
+        <div><h4>Regeln</h4><ul>
           <li>Opus fürs Planen und für knifflige Stellen.</li>
           <li>Eine Aufgabe pro Sitzung; ab etwa 60 % Kontext <code>/sichern</code>.</li>
           <li>Nacheinander statt parallel: Es arbeitet immer nur ein Agent.</li>
           <li>Große Brocken einplanen, solange vom Wochenlimit noch viel übrig ist.</li>
           <li>Die Tests liest du selbst, den Code prüft das Netz.</li>
         </ul></div>
-        <div data-sec="stand"><h4>Wo der Stand liegt</h4><ul>
+        <div><h4>Wo der Stand liegt</h4><ul>
           <li>PLAN.md: Ziel, Meilensteine und Abnahmekriterien; Erledigtes ist abgehakt.</li>
           <li>CLAUDE.md: die festen Regeln des Projekts.</li>
           <li>HANDOFF.md: der aktuelle Stand für die nächste Sitzung, gepflegt von <code>/sichern</code>.</li>
@@ -95,28 +151,29 @@
 
       <div id="v-mit">
         <h3>Ablauf mit firstmate</h3>
-        <p class="sub">Es arbeitet immer nur ein Worker (Opus 5.5). firstmate verteilt die Schritte: Tests und Code schreiben verschiedene Worker, damit keiner seine eigenen Tests passend macht. Ausgeliefert wird nur am Meilenstein, nach der Prüfung durch no-mistakes.</p>
-        <div data-sec="einmal"><h4>Einmal pro Projekt</h4><ol>
-          <li data-who="du"><strong class="t">Projekt anlegen</strong> <em class="w">(Du)</em>: <span class="d"><code>newproj &lt;name&gt;</code> legt Git, ein privates GitHub-Repo, Makefile, CLAUDE.md und die Konfiguration für no-mistakes an.</span></li>
-          <li data-who="du"><strong class="t">firstmate starten</strong> <em class="w">(Du)</em>: <span class="d"><code>fm</code> starten, Modus <code>local-only</code>. Dazu sagen: erst die Tests, nach deiner Freigabe die Umsetzung.</span></li>
-          <li data-who="claude"><strong class="t">Mit Opus planen</strong> <em class="w">(Claude)</em>: <span class="d">In firstmate: Ziel, Meilensteine und Abnahmekriterien kommen in PLAN.md. Du gibst sie frei.</span></li>
-          <li data-who="netz"><strong class="t">Prüfnetz einrichten</strong> <em class="w">(Prüfnetz)</em>: <span class="d">Ein eigener Worker richtet Testwerkzeug, Linter und Typprüfung ein, alles hinter <code>make check</code>.</span></li>
+        <p>Es arbeitet immer nur ein Worker (Opus 5.5). firstmate verteilt die Schritte: Tests und Code schreiben verschiedene Worker, damit keiner seine eigenen Tests passend macht. Ausgeliefert wird nur am Meilenstein, nach der Prüfung durch no-mistakes.</p>
+        <div><h4>Einmal pro Projekt</h4><ol class="steps" role="list">
+          <li class="step" data-who="du"><span class="t">Projekt anlegen</span> <span class="w">Du</span> <span class="d"><code>newproj &lt;name&gt;</code> legt Git, ein privates GitHub-Repo, Makefile, CLAUDE.md und die Konfiguration für no-mistakes an.</span></li>
+          <li class="step" data-who="du"><span class="t">firstmate starten</span> <span class="w">Du</span> <span class="d"><code>fm</code> starten, Modus <code>local-only</code>. Dazu sagen: erst die Tests, nach deiner Freigabe die Umsetzung.</span></li>
+          <li class="step" data-who="claude"><span class="t">Mit Opus planen</span> <span class="w">Claude</span> <span class="d">In firstmate: Ziel, Meilensteine und Abnahme&shy;kriterien kommen in PLAN.md. Du gibst sie frei.</span></li>
+          <li class="step" data-who="netz"><span class="t">Prüfnetz einrichten</span> <span class="w">Prüfnetz</span> <span class="d">Ein eigener Worker richtet Testwerkzeug, Linter und Typprüfung ein, alles hinter <code>make check</code>.</span></li>
         </ol></div>
-        <div data-sec="schritt"><h4>Jeder Arbeitsschritt (Schleife)</h4><ol>
-          <li data-who="claude"><strong class="t">Aufgabe vergeben</strong> <em class="w">(Claude)</em>: <span class="d">firstmate nimmt den nächsten Schritt aus PLAN.md.</span></li>
-          <li data-who="claude"><strong class="t">Tests schreiben</strong> <em class="w">(Claude)</em>: <span class="d">Worker A schreibt sie nach den Abnahmekriterien. Zunächst schlagen sie fehl (rot).</span></li>
-          <li data-who="du"><strong class="t">Tests lesen</strong> <em class="w">(Du)</em>: <span class="d">Testnamen und Erwartungen ansehen: Prüfen sie das, was gewollt ist?</span></li>
-          <li data-who="claude"><strong class="t">Umsetzen</strong> <em class="w">(Claude)</em>: <span class="d">Worker B arbeitet, bis <code>make check</code> grün ist. Die Tests rührt er nicht an.</span></li>
-          <li data-who="claude"><strong class="t">Abschließen</strong> <em class="w">(Claude)</em>: <span class="d">firstmate führt die Arbeit lokal zusammen. Ab etwa 60 % Kontext <code>/stow</code>, dann <code>/clear</code>.</span></li>
-        </ol><p>Danach: nächster Schritt.</p></div>
-        <div data-sec="meilenstein"><h4>Am Meilenstein</h4><ol>
-          <li data-who="du"><strong class="t">Selbst ausprobieren</strong> <em class="w">(Du)</em>: <span class="d">Im Simulator oder Browser die wichtigsten Abläufe von Hand durchgehen.</span></li>
-          <li data-who="du"><strong class="t">Ausliefern lassen</strong> <em class="w">(Du)</em>: <span class="d">firstmate „Meilenstein ausliefern“ sagen. Beim ersten Mal richtet firstmate dabei no-mistakes ein.</span></li>
-          <li data-who="netz"><strong class="t">no-mistakes prüft</strong> <em class="w">(Prüfnetz)</em>: <span class="d">Code-Review, Tests, Doku und Lint für den ganzen Meilenstein, danach ein Pull Request.</span></li>
-          <li data-who="du"><strong class="t">Befunde entscheiden</strong> <em class="w">(Du)</em>: <span class="d">Freigeben, korrigieren lassen oder überspringen.</span></li>
-          <li data-who="claude"><strong class="t">Abschließen</strong> <em class="w">(Claude)</em>: <span class="d">firstmate mergt den Pull Request, holt <code>main</code> zurück und taggt die Version.</span></li>
+        <div><h4>Jeder Arbeitsschritt (Schleife)</h4><div class="loop"><ol class="steps" role="list">
+          <li class="step" data-who="claude"><span class="t">Aufgabe vergeben</span> <span class="w">Claude</span> <span class="d">firstmate nimmt den nächsten Schritt aus PLAN.md.</span></li>
+          <li class="step" data-who="claude"><span class="t">Tests schreiben</span> <span class="w">Claude</span> <span class="d">Worker A schreibt sie nach den Abnahme&shy;kriterien. Zunächst schlagen sie fehl (rot).</span></li>
+          <li class="step" data-who="du"><span class="t">Tests lesen</span> <span class="w">Du</span> <span class="d">Testnamen und Erwartungen ansehen: Prüfen sie das, was gewollt ist?</span></li>
+          <li class="step" data-who="claude"><span class="t">Umsetzen</span> <span class="w">Claude</span> <span class="d">Worker B arbeitet, bis <code>make check</code> grün ist. Die Tests rührt er nicht an.</span></li>
+          <li class="step" data-who="claude"><span class="t">Abschließen</span> <span class="w">Claude</span> <span class="d">firstmate führt die Arbeit lokal zusammen. Ab etwa 60 % Kontext <code>/stow</code>, dann <code>/clear</code>.</span></li>
+        </ol>
+          <div class="back"><span class="line" aria-hidden="true"></span><span class="tip" aria-hidden="true"></span><span class="cap">nächster Schritt</span></div></div></div>
+        <div><h4>Am Meilenstein</h4><ol class="steps" role="list">
+          <li class="step" data-who="du"><span class="t">Selbst ausprobieren</span> <span class="w">Du</span> <span class="d">Im Simulator oder Browser die wichtigsten Abläufe von Hand durchgehen.</span></li>
+          <li class="step" data-who="du"><span class="t">Ausliefern lassen</span> <span class="w">Du</span> <span class="d">firstmate „Meilenstein ausliefern“ sagen. Beim ersten Mal richtet firstmate dabei no-mistakes ein.</span></li>
+          <li class="step" data-who="netz"><span class="t">no-mistakes prüft</span> <span class="w">Prüfnetz</span> <span class="d">Code-Review, Tests, Doku und Lint für den ganzen Meilenstein, danach ein Pull Request.</span></li>
+          <li class="step" data-who="du"><span class="t">Befunde entscheiden</span> <span class="w">Du</span> <span class="d">Freigeben, korrigieren lassen oder überspringen.</span></li>
+          <li class="step" data-who="claude"><span class="t">Abschließen</span> <span class="w">Claude</span> <span class="d">firstmate mergt den Pull Request, holt <code>main</code> zurück und taggt die Version.</span></li>
         </ol></div>
-        <div data-sec="regeln"><h4>Regeln</h4><ul>
+        <div><h4>Regeln</h4><ul>
           <li>Opus fürs Planen und für knifflige Stellen.</li>
           <li>Eine Aufgabe pro Sitzung; ab etwa 60 % Kontext <code>/stow</code>.</li>
           <li>Nacheinander statt parallel: Es arbeitet immer nur ein Worker.</li>
@@ -124,7 +181,7 @@
           <li>no-mistakes verbraucht Kontingent: lieber wenige, in sich geschlossene Meilensteine.</li>
           <li>Die Tests liest du selbst, den Code prüft das Netz.</li>
         </ul></div>
-        <div data-sec="stand"><h4>Wo der Stand liegt</h4><ul>
+        <div><h4>Wo der Stand liegt</h4><ul>
           <li>PLAN.md: Ziel, Meilensteine und Abnahmekriterien; Erledigtes ist abgehakt.</li>
           <li>CLAUDE.md: die festen Regeln des Projekts.</li>
           <li>Makefile: die Prüfbefehle für <code>make check</code> und no-mistakes.</li>
