@@ -17,8 +17,8 @@
       a { color: #8ab4f8; }
     }
 
-    /* Section "So arbeite ich": flow diagrams in plain HTML and CSS */
-    #arbeitsweise {
+    /* Section "So arbeite ich" / "How I work": flow diagrams in plain HTML and CSS, in English and German */
+    .arbeitsweise {
       --claude-bg: #d4e8fb; --claude-bd: #6f9fd0;
       --du-bg: #fff;        --du-bd: #888;
       --netz-bg: #ffdcc2;   --netz-bd: #d09562;
@@ -26,23 +26,29 @@
       --gap: 1.3rem;
     }
     @media (prefers-color-scheme: dark) {
-      #arbeitsweise {
+      .arbeitsweise {
         --claude-bg: #1e3a56; --claude-bd: #5b8fc4;
         --du-bg: #1b1b1b;     --du-bd: #888;
         --netz-bg: #5a3a22;   --netz-bd: #b9824f;
         --box-text: #eee;
       }
     }
-    #switch { border: 1px solid var(--du-bd); border-radius: 6px; padding: .4rem .8rem .6rem; margin: 1rem 0; }
-    #switch .weg { margin: .2rem 0 .5rem; font-size: .9em; }
-    #switch ul.weg { padding-left: 1.2rem; }
-    #switch label { display: inline-block; margin-right: 1rem; cursor: pointer; }
-    #switch input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-    #arbeitsweise:has(#switch input[value="ohne"]:checked) #v-mit,
-    #arbeitsweise:has(#switch input[value="mit"]:checked) #v-ohne { display: none; }
-    #ablauf h4 { margin: 1.2rem 0 .5rem; }
-    #ablauf ul { margin: 0; padding-left: 1.5rem; }
-    #ablauf ul li { margin: .3rem 0; }
+    .sprache { border: 0; padding: 0; margin: -.4rem 0 1rem; font-size: .9em; }
+    .sprache legend { float: left; padding: 0; margin-right: 1rem; }
+    .sprache label { display: inline-block; margin-right: 1rem; cursor: pointer; }
+    .sprache input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    .arbeitsweise:has(.sprache input[value="en"]:checked) .nur-de,
+    .arbeitsweise:has(.sprache input[value="de"]:checked) .nur-en { display: none; }
+    .switch { border: 1px solid var(--du-bd); border-radius: 6px; padding: .4rem .8rem .6rem; margin: 1rem 0; }
+    .switch .weg { margin: .2rem 0 .5rem; font-size: .9em; }
+    .switch ul.weg { padding-left: 1.2rem; }
+    .switch label { display: inline-block; margin-right: 1rem; cursor: pointer; }
+    .switch input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    .fassung:has(.switch input[value="ohne"]:checked) .v-mit,
+    .fassung:has(.switch input[value="mit"]:checked) .v-ohne { display: none; }
+    .ablauf h4 { margin: 1.2rem 0 .5rem; }
+    .ablauf ul { margin: 0; padding-left: 1.5rem; }
+    .ablauf ul li { margin: .3rem 0; }
 
     .step { border-radius: 6px; border: 1px solid var(--du-bd); background: var(--du-bg); color: var(--box-text); }
     .step[data-who="claude"] { background: var(--claude-bg); border-color: var(--claude-bd); }
@@ -108,7 +114,7 @@
     /* Wide screens: diagrams and the Regeln box break out of the 40rem text column */
     @media (min-width: 60rem) {
       .breit-flow, .pro-regeln { box-sizing: border-box; width: min(68rem, 100vw - 3rem); margin-inline: calc(50% - min(68rem, 100vw - 3rem) / 2); }
-      #arbeitsweise { --gap: 1.6rem; }
+      .arbeitsweise { --gap: 1.6rem; }
       .steps > li { font-size: .95rem; padding: .5rem .7rem .6rem; }
       .steps > li + li::before { font-size: 1.25rem; }
       .steps .w { font-size: .85rem; }
@@ -139,12 +145,133 @@
   <ul>
     <li><a href="https://github.com/TinoN/fit100-companion/releases/tag/v1.0.0">APK for Local app for "Decathlon Fit100 M watch"</a></li>
   </ul>
-  <h2>So arbeite ich</h2>
-  <section id="arbeitsweise" aria-label="So arbeite ich">
+  <div id="arbeitsweise" class="arbeitsweise">
+  <h2 class="nur-en" lang="en">How I work</h2>
+  <h2 class="nur-de" lang="de">So arbeite ich</h2>
+  <fieldset class="sprache">
+    <legend lang="en">Language / <span lang="de">Sprache</span></legend>
+    <label lang="en"><input type="radio" name="sprache" value="en" checked> English</label>
+    <label lang="de"><input type="radio" name="sprache" value="de"> Deutsch</label>
+  </fieldset>
+  <section class="fassung nur-en" lang="en" aria-label="How I work">
+    <p>How I build software with Claude Code: plan carefully once and build a safety net of tests, then implement step by step, each step in a fresh session. I read the tests myself; the safety net checks the code. There are two ways to do this: lean, with no extra tools, or with firstmate, which spreads the work across several agents.</p>
+    <p>I work with the Claude Pro subscription. It has usage limits, per five hours and per week. The whole workflow is built around them: small steps, fresh sessions, little waste.</p>
+    <div class="pro-regeln" role="group" aria-labelledby="pro-regeln-h-en">
+      <h3 id="pro-regeln-h-en">Rules for Pro</h3>
+      <ul>
+        <li><span>Opus for planning and tricky parts.</span></li>
+        <li><span>One task per session; at about 60&nbsp;% context, <code>/sichern</code> or <code>/stow</code>.</span></li>
+        <li><span>One after another, not in parallel: one agent or worker at a time.</span></li>
+        <li><span>Schedule big chunks early in the weekly limit.</span></li>
+        <li class="breit"><span>You read the tests with the reviewer; the safety net checks the code.</span></li>
+        <li class="breit klein"><span>With firstmate: no-mistakes costs quota, so keep to few, well-rounded milestones.</span></li>
+      </ul>
+    </div>
+
+    <details>
+      <summary>Terms</summary>
+      <dl>
+        <dt>Claude Code</dt><dd>Anthropic's programming tool that works with AI in the terminal.</dd>
+        <dt>Claude Pro</dt><dd>The subscription I work with. It limits usage per five hours and per week.</dd>
+        <dt>Opus</dt><dd>The Claude model I use for planning and tricky parts.</dd>
+        <dt><a href="https://github.com/kunchenguid/firstmate">firstmate</a></dt><dd>Hands out tasks to Claude agents (workers) and keeps track of where they stand.</dd>
+        <dt>no-mistakes</dt><dd>Checks automatically before anything ships: code review, tests, docs and lint, then a pull request.</dd>
+        <dt>newproj</dt><dd>My own script that sets up a new project with a basic scaffold.</dd>
+        <dt><code>make check</code></dt><dd>One command that runs tests, linters and type checks in a single pass.</dd>
+        <dt><code>/sichern</code>, <code>/stow</code>, <code>/clear</code></dt><dd><code>/sichern</code> (my own command, with a German name) and <code>/stow</code> save the current state for the next session; <code>/clear</code> empties the conversation history.</dd>
+        <dt><code>/tests-pruefen</code></dt><dd>My own command, with a German name: a fresh Claude reviews the tests independently and goes through the findings with me.</dd>
+      </dl>
+    </details>
+
+    <div class="ablauf">
+      <fieldset class="switch">
+        <legend>Variant</legend>
+        <p class="weg"><strong>Which way?</strong></p>
+        <ul class="weg">
+          <li><strong>Without firstmate:</strong> few tokens, you steer every session yourself.</li>
+          <li><strong>With firstmate:</strong> more structure, separate workers for tests and code, review via <span style="white-space:nowrap">no-mistakes</span> at the milestone. About 17k tokens per start.</li>
+        </ul>
+        <label><input type="radio" name="variant-en" value="ohne" checked> without firstmate</label>
+        <label><input type="radio" name="variant-en" value="mit"> with firstmate</label>
+      </fieldset>
+      <p class="legend">Who does what? <span class="step" data-who="claude">Claude works</span> <span class="step" data-who="du">Your turn</span> <span class="step" data-who="netz">Safety net</span></p>
+      <div class="v-ohne">
+        <h3>Workflow without firstmate</h3>
+        <p>Opus 5.5, one agent at a time. Every step gets a fresh session; the handoff lives in HANDOFF.md, not in the conversation. Lean and economical.</p>
+        <div class="breit-flow"><h4>Once per project</h4><ol class="steps" role="list">
+          <li class="step" data-who="du"><span class="t">Create the project</span> <span class="w">You</span> <span class="d"><code>newproj &lt;name&gt; --ohne-firstmate</code>. Git, Makefile, CLAUDE.md. No GitHub, no firstmate.</span></li>
+          <li class="step" data-who="claude"><span class="t">Plan with Opus</span> <span class="w">Claude</span> <span class="d">Goal, milestones and accept&shy;ance criteria in PLAN.md. You approve them.</span></li>
+          <li class="step" data-who="netz"><span class="t">Set up the safety net</span> <span class="w">Safety net</span> <span class="d">Its own fresh session: test tool, linter, types behind <code>make check</code>. Done once it runs.</span></li>
+        </ol></div>
+        <div class="breit-flow"><h4>Every step (loop)</h4><div class="loop"><ol class="steps" role="list">
+          <li class="step" data-who="claude"><span class="t">Start a session</span> <span class="w">Claude</span> <span class="d">“Read HANDOFF.md”, then take the next step from PLAN.md.</span></li>
+          <li class="step" data-who="claude"><span class="t">Write tests</span> <span class="w">Claude</span> <span class="d">From the accept&shy;ance criteria. They start out red.</span></li>
+          <li class="step" data-who="claude"><span class="t">Have the tests reviewed</span> <span class="w">Claude</span> <span class="d">Second window, fresh session: <code>/tests-pruefen</code>.</span></li>
+          <li class="step" data-who="du"><span class="t">Read the tests</span> <span class="w">You</span> <span class="d">Go through the findings with the reviewer. Fixes go to the test session.</span></li>
+          <li class="step" data-who="claude"><span class="t">Implement</span> <span class="w">Claude</span> <span class="d">Until <code>make check</code> is green. The tests are not changed.</span></li>
+          <li class="step" data-who="du"><span class="t">Wrap up</span> <span class="w">You</span> <span class="d">Review the diff, commit, <code>/sichern</code> (ticks off PLAN.md), <code>/clear</code>.</span></li>
+        </ol>
+          <div class="back"><span class="line" aria-hidden="true"></span><span class="tip" aria-hidden="true"></span><span class="cap">next step</span></div></div></div>
+        <div class="breit-flow"><h4>At the milestone</h4><ol class="steps" role="list">
+          <li class="step" data-who="du"><span class="t">Try it yourself</span> <span class="w">You</span> <span class="d">Simulator, browser, the key flows by hand.</span></li>
+          <li class="step" data-who="claude"><span class="t">Record it</span> <span class="w">Claude</span> <span class="d">Tag the version, sharpen the next milestone in PLAN.md.</span></li>
+        </ol></div>
+        <div><h4>Where the state lives</h4><ul>
+          <li>PLAN.md: goal, milestones, acceptance criteria; finished items ticked off.</li>
+          <li>CLAUDE.md: fixed rules for the project.</li>
+          <li>HANDOFF.md: current state for the next session, kept up to date by <code>/sichern</code>.</li>
+        </ul></div>
+      </div>
+
+      <div class="v-mit">
+        <h3>Workflow with firstmate</h3>
+        <p>Opus 5.5, one worker at a time. firstmate hands out the steps; separate workers write the tests and the code, so nobody bends their own tests to fit. Shipping happens only at the milestone, through no-mistakes.</p>
+        <div class="breit-flow"><h4>Once per project</h4><ol class="steps" role="list">
+          <li class="step" data-who="du"><span class="t">Create the project</span> <span class="w">You</span> <span class="d"><code>newproj &lt;name&gt;</code>. Git, private GitHub repo, Makefile, CLAUDE.md, no-mistakes config.</span></li>
+          <li class="step" data-who="du"><span class="t">Start firstmate</span> <span class="w">You</span> <span class="d"><code>fm</code>, mode <code>local-only</code>. Tell it: tests, review, implementation after approval.</span></li>
+          <li class="step" data-who="claude"><span class="t">Plan with Opus</span> <span class="w">Claude</span> <span class="d">In firstmate: goal, milestones, accept&shy;ance criteria in PLAN.md. You approve them.</span></li>
+          <li class="step" data-who="netz"><span class="t">Set up the safety net</span> <span class="w">Safety net</span> <span class="d">Its own worker: test tool, linter, types behind <code>make check</code>.</span></li>
+        </ol></div>
+        <div class="breit-flow"><h4>Every step (loop)</h4><div class="loop"><ol class="steps" role="list">
+          <li class="step" data-who="claude"><span class="t">Assign the task</span> <span class="w">Claude</span> <span class="d">firstmate takes the next step from PLAN.md.</span></li>
+          <li class="step" data-who="claude"><span class="t">Write tests</span> <span class="w">Claude</span> <span class="d">Worker A, from the accept&shy;ance criteria. They start out red.</span></li>
+          <li class="step" data-who="claude"><span class="t">Have the tests reviewed</span> <span class="w">Claude</span> <span class="d">Fresh worker: <code>/tests-pruefen</code>.</span></li>
+          <li class="step" data-who="du"><span class="t">Read the tests</span> <span class="w">You</span> <span class="d">Go through the findings with the reviewer. Fixes go to worker A.</span></li>
+          <li class="step" data-who="claude"><span class="t">Implement</span> <span class="w">Claude</span> <span class="d">Worker B, until <code>make check</code> is green. The tests are off-limits.</span></li>
+          <li class="step" data-who="claude"><span class="t">Wrap up</span> <span class="w">Claude</span> <span class="d">firstmate merges locally. At about 60&nbsp;% context: <code>/stow</code>, <code>/clear</code>.</span></li>
+        </ol>
+          <div class="back"><span class="line" aria-hidden="true"></span><span class="tip" aria-hidden="true"></span><span class="cap">next step</span></div></div></div>
+        <div class="breit-flow"><h4>At the milestone</h4><ol class="steps" role="list">
+          <li class="step" data-who="du"><span class="t">Try it yourself</span> <span class="w">You</span> <span class="d">Simulator, browser, the key flows by hand.</span></li>
+          <li class="step" data-who="du"><span class="t">Have it shipped</span> <span class="w">You</span> <span class="d">“Ship the milestone”. The first time, firstmate sets up no-mistakes.</span></li>
+          <li class="step" data-who="netz"><span class="t">no-mistakes checks</span> <span class="w">Safety net</span> <span class="d">Checks the whole milestone: code review, tests, docs, lint. Then a pull request.</span></li>
+          <li class="step" data-who="du"><span class="t">Decide on findings</span> <span class="w">You</span> <span class="d">Approve, have them fixed, or skip them.</span></li>
+          <li class="step" data-who="claude"><span class="t">Wrap up</span> <span class="w">Claude</span> <span class="d">firstmate merges the PR, pulls <code>main</code> back, tags the version.</span></li>
+        </ol></div>
+        <div><h4>Where the state lives</h4><ul>
+          <li>PLAN.md: goal, milestones, acceptance criteria; finished items ticked off.</li>
+          <li>CLAUDE.md: fixed rules for the project.</li>
+          <li>Makefile: the check commands for <code>make check</code> and no-mistakes.</li>
+          <li>firstmate keeps its own state; <code>/stow</code> saves it before <code>/clear</code>.</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <h3>Why fresh sessions?</h3>
+    <p>With every step, a session's conversation history grows longer. With every message, Claude rereads the whole history, so a full session uses up more of the subscription limit with each step. Hence the rule: one task per session. At about 60 %, save the state (<code>/sichern</code> or <code>/stow</code>) and empty the history with <code>/clear</code>.</p>
+
+    <h3>For printing</h3>
+    <ul>
+      <li><a href="Ablauf-ohne-firstmate.pdf" hreflang="de">Workflow without firstmate (PDF, German)</a></li>
+      <li><a href="Ablauf-mit-firstmate.pdf" hreflang="de">Workflow with firstmate (PDF, German)</a></li>
+    </ul>
+  </section>
+
+  <section class="fassung nur-de" lang="de" aria-label="So arbeite ich">
     <p>So entwickle ich Software mit Claude Code: Einmal sorgfältig planen und ein Prüfnetz aus Tests aufbauen, dann Schritt für Schritt umsetzen, jeden Schritt in einer neuen Sitzung. Die Tests lese ich selbst, den Code prüft das Netz. Das geht auf zwei Wegen: schlank ohne weitere Werkzeuge oder mit firstmate, das die Arbeit auf mehrere Agenten verteilt.</p>
     <p>Ich arbeite mit dem Abo Claude Pro. Es hat Nutzungslimits, für je fünf Stunden und für die Woche. Darauf ist der ganze Ablauf ausgelegt: kleine Schritte, neue Sitzungen, wenig Verschwendung.</p>
-    <div class="pro-regeln" role="group" aria-labelledby="pro-regeln-h">
-      <h3 id="pro-regeln-h">Regeln für Pro</h3>
+    <div class="pro-regeln" role="group" aria-labelledby="pro-regeln-h-de">
+      <h3 id="pro-regeln-h-de">Regeln für Pro</h3>
       <ul>
         <li><span>Opus für Planung und knifflige Stellen.</span></li>
         <li><span>Eine Aufgabe pro Sitzung; ab etwa 60&nbsp;% Kontext <code>/sichern</code> bzw. <code>/stow</code>.</span></li>
@@ -170,19 +297,19 @@
       </dl>
     </details>
 
-    <div id="ablauf">
-      <fieldset id="switch">
+    <div class="ablauf">
+      <fieldset class="switch">
         <legend>Variante</legend>
         <p class="weg"><strong>Welcher Weg?</strong></p>
         <ul class="weg">
           <li><strong>Ohne firstmate:</strong> wenig Token, du steuerst jede Sitzung selbst.</li>
           <li><strong>Mit firstmate:</strong> mehr Struktur, getrennte Worker für Tests und Code, Review über <span style="white-space:nowrap">no-mistakes</span> am Meilenstein. Etwa 17k Token pro Start.</li>
         </ul>
-        <label><input type="radio" name="variant" value="ohne" checked> ohne firstmate</label>
-        <label><input type="radio" name="variant" value="mit"> mit firstmate</label>
+        <label><input type="radio" name="variant-de" value="ohne" checked> ohne firstmate</label>
+        <label><input type="radio" name="variant-de" value="mit"> mit firstmate</label>
       </fieldset>
       <p class="legend">Wer macht was? <span class="step" data-who="claude">Claude arbeitet</span> <span class="step" data-who="du">Du bist dran</span> <span class="step" data-who="netz">Prüfnetz</span></p>
-      <div id="v-ohne">
+      <div class="v-ohne">
         <h3>Ablauf ohne firstmate</h3>
         <p>Opus 5.5, ein Agent zur Zeit. Jeder Arbeitsschritt bekommt eine frische Sitzung; die Übergabe steht in HANDOFF.md, nicht im Gespräch. Schlank und sparsam.</p>
         <div class="breit-flow"><h4>Einmal pro Projekt</h4><ol class="steps" role="list">
@@ -210,7 +337,7 @@
         </ul></div>
       </div>
 
-      <div id="v-mit">
+      <div class="v-mit">
         <h3>Ablauf mit firstmate</h3>
         <p>Opus 5.5, ein Worker zur Zeit. firstmate verteilt die Schritte; Tests und Code schreiben getrennte Worker, damit niemand seine eigenen Tests passend macht. Ausgeliefert wird nur am Meilenstein, durch no-mistakes.</p>
         <div class="breit-flow"><h4>Einmal pro Projekt</h4><ol class="steps" role="list">
@@ -253,5 +380,6 @@
       <li><a href="Ablauf-mit-firstmate.pdf">Ablauf mit firstmate (PDF)</a></li>
     </ul>
   </section>
+  </div>
 </body>
 </html>
