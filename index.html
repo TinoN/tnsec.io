@@ -58,6 +58,23 @@
     .steps .w { display: block; font-size: .85rem; font-style: normal; }
     .steps .d { display: block; margin-top: .3rem; font-size: .95rem; }
 
+    /* Box "Regeln für Pro": mild yellow cards */
+    .pro-regeln {
+      --gelb-bg: #fff6d0; --gelb-bd: #d9bd5c; --gelb-text: #222; --rahmen: #888;
+      border: 1px solid var(--rahmen); border-radius: 6px; padding: .4rem .8rem .8rem; margin: 1rem 0;
+    }
+    @media (prefers-color-scheme: dark) {
+      .pro-regeln { --gelb-bg: #4a3f1a; --gelb-bd: #b59a45; --gelb-text: #eee; }
+    }
+    .pro-regeln h3 { font-size: 1rem; margin: .2rem 0 .6rem; }
+    .pro-regeln ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+    .pro-regeln li { border: 1px solid var(--gelb-bd); border-radius: 6px; background: var(--gelb-bg); color: var(--gelb-text); padding: .4rem .6rem; text-align: center; font-size: .95rem; overflow-wrap: break-word; min-width: 0; display: flex; align-items: center; justify-content: center; }
+    .pro-regeln li.breit { grid-column: 1 / -1; }
+    .pro-regeln li.klein { font-size: .85rem; }
+    @media (min-width: 34rem) {
+      .pro-regeln ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     .loop { position: relative; padding-right: 2.4rem; }
     .back { position: absolute; color: var(--box-text); font-size: .85rem; }
     .back .line { position: absolute; inset: 0; border: 1.5px solid; }
@@ -105,6 +122,17 @@
   <section id="arbeitsweise" aria-label="So arbeite ich">
     <p>So entwickle ich Software mit Claude Code: Einmal sorgfältig planen und ein Prüfnetz aus Tests aufbauen, dann Schritt für Schritt umsetzen, jeden Schritt in einer neuen Sitzung. Die Tests lese ich selbst, den Code prüft das Netz. Das geht auf zwei Wegen: schlank ohne weitere Werkzeuge oder mit firstmate, das die Arbeit auf mehrere Agenten verteilt.</p>
     <p>Ich arbeite mit dem Abo Claude Pro. Es hat Nutzungslimits, für je fünf Stunden und für die Woche. Darauf ist der ganze Ablauf ausgelegt: kleine Schritte, neue Sitzungen, wenig Verschwendung.</p>
+    <div class="pro-regeln" role="group" aria-labelledby="pro-regeln-h">
+      <h3 id="pro-regeln-h">Regeln für Pro</h3>
+      <ul>
+        <li><span>Opus fürs Planen und für knifflige Stellen.</span></li>
+        <li><span>Eine Aufgabe pro Sitzung; ab etwa 60&nbsp;% Kontext <code>/sichern</code> bzw. <code>/stow</code>.</span></li>
+        <li><span>Nacheinander statt parallel: Es arbeitet immer nur ein Agent bzw. Worker.</span></li>
+        <li><span>Große Brocken einplanen, solange vom Wochenlimit noch viel übrig ist.</span></li>
+        <li class="breit"><span>Die Tests liest du selbst, den Code prüft das Netz.</span></li>
+        <li class="breit klein"><span>Mit firstmate: no-mistakes verbraucht Kontingent, also lieber wenige, in sich geschlossene Meilensteine.</span></li>
+      </ul>
+    </div>
 
     <details>
       <summary>Begriffe</summary>
