@@ -34,6 +34,8 @@
       }
     }
     #switch { border: 1px solid var(--du-bd); border-radius: 6px; padding: .4rem .8rem .6rem; margin: 1rem 0; }
+    #switch .weg { margin: .2rem 0 .5rem; font-size: .9em; }
+    #switch ul.weg { padding-left: 1.2rem; }
     #switch label { display: inline-block; margin-right: 1rem; cursor: pointer; }
     #switch input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
     #arbeitsweise:has(#switch input[value="ohne"]:checked) #v-mit,
@@ -121,6 +123,11 @@
     <div id="ablauf">
       <fieldset id="switch">
         <legend>Variante</legend>
+        <p class="weg"><strong>Welcher Weg?</strong></p>
+        <ul class="weg">
+          <li><strong>Ohne firstmate:</strong> wenig Token, du steuerst jede Sitzung selbst.</li>
+          <li><strong>Mit firstmate:</strong> mehr Struktur, getrennte Worker für Tests und Code, Review über <span style="white-space:nowrap">no-mistakes</span> am Meilenstein. Etwa 17k Token pro Start.</li>
+        </ul>
         <label><input type="radio" name="variant" value="ohne" checked> ohne firstmate</label>
         <label><input type="radio" name="variant" value="mit"> mit firstmate</label>
       </fieldset>
