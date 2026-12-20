@@ -162,6 +162,170 @@
       .pro-regeln li.breit { grid-column: span 2; }
       .pro-regeln li.breit.klein { grid-column: 1 / -1; font-size: .95rem; }
     }
+
+    /* Depth: soft two-layer shadows, graded; dark mode uses lighter surfaces instead */
+    :root {
+      --page-bg: #f1f2f4;
+      --shadow-card: 0 1px 2px rgb(16 24 40 / .06), 0 4px 14px rgb(16 24 40 / .08);
+      --shadow-card-hover: 0 2px 4px rgb(16 24 40 / .07), 0 10px 24px rgb(16 24 40 / .12);
+      --shadow-fine: 0 1px 2px rgb(16 24 40 / .07), 0 1px 4px rgb(16 24 40 / .05);
+    }
+    body { background: var(--page-bg); }
+    .cards { --card-bg: #fff; --card-bd: transparent; --tag-bg: #d4e8fb; }
+    .arbeitsweise { --du-step-bd: #cdd0d5; }
+    .pro-regeln { --rahmen: #d9dbe0; --rahmen-bg: #fff; background: var(--rahmen-bg); }
+    .cards > li { border-radius: 10px; box-shadow: var(--shadow-card); }
+    .step:where([data-who="du"]) { border-color: var(--du-step-bd); }
+    .steps > li, .pro-regeln, .pro-regeln li { border-radius: 10px; box-shadow: var(--shadow-fine); }
+    .back .cap { background: var(--page-bg); }
+    @media (hover: hover) {
+      .cards > li:hover { box-shadow: var(--shadow-card-hover); }
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .cards > li { transition: transform .18s ease, box-shadow .18s ease; }
+      .cards > li:hover { transform: translateY(-2px); }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --page-bg: #121212; --shadow-card: none; --shadow-card-hover: none; --shadow-fine: none; }
+      .cards { --card-bg: #1f2023; --card-bd: rgb(255 255 255 / .1); --tag-bg: #1e3a56; }
+      .arbeitsweise { --du-bg: #1f2023; --du-step-bd: rgb(255 255 255 / .18); }
+      .pro-regeln { --rahmen: rgb(255 255 255 / .1); --rahmen-bg: #191a1c; }
+    }
+    @media (prefers-color-scheme: dark) and (hover: hover) {
+      .cards > li:hover { --card-bg: #26272b; --card-bd: rgb(255 255 255 / .2); }
+    }
+
+    /* ---- Variant C ---- */
+    .arbeitsweise { --flaeche: #fff; --linie: #e3e5e9; --spur: #e6e8ec; --wahl: #fff; --spalte: rgb(50 80 130 / .07); --kachel: #f7f8f9; }
+
+    /* 1. Rules: a note box with a yellow edge and quiet numbered tiles */
+    .pro-regeln { border: 1px solid var(--linie); border-left: 5px solid #e3b92f; background: var(--flaeche); }
+    .pro-regeln h3 { font-size: .95rem; margin: .2rem 0 .6rem; }
+    .pro-regeln ul { counter-reset: regel; }
+    .pro-regeln li { counter-increment: regel; justify-content: flex-start; align-items: flex-start; gap: .6rem; text-align: left; border-color: var(--linie); background: var(--kachel); color: inherit; box-shadow: none; }
+    .pro-regeln li::before { content: counter(regel); flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #f2cf55; color: #222; font-size: .8rem; font-weight: bold; line-height: 1.5rem; text-align: center; }
+
+    /* 2. Comparison table as a card with a segmented switch */
+    .switch { border-collapse: separate; border-spacing: 0; border: 0; border-radius: 10px; background: var(--flaeche); box-shadow: var(--shadow-card); }
+    .switch th, .switch td { border: 0; border-top: 1px solid var(--linie); }
+    .switch tbody td { border-left: 1px solid var(--linie); }
+    .switch thead th, .switch thead td { border: 0; height: 1px; }
+    .switch thead th { padding: .4rem 0; vertical-align: middle; background: linear-gradient(var(--spur), var(--spur)) content-box; }
+    .switch thead th:nth-child(2) { padding-left: .1rem; border-radius: 10px 0 0 10px; }
+    .switch thead th:nth-child(2) { border-radius: 16px 0 0 16px; }
+    .switch thead th:last-child { padding-right: .4rem; border-radius: 0 16px 16px 0; }
+    .switch thead th label { box-sizing: border-box; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; border: 3px solid var(--spur); border-radius: 10px; }
+    .switch thead th:nth-child(2) label { border-top-left-radius: 10px; }
+    .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+    .switch th:has(input:checked) { box-shadow: none; }
+    .switch th label:has(input:checked) { background: var(--wahl); box-shadow: inset 0 0 0 2px var(--claude-bd); }
+    .switch th label:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 1px; }
+    .switch:has(input[value="solo"]:checked) tbody tr > :nth-child(2),
+    .switch:has(input[value="firstmate"]:checked) tbody tr > :nth-child(3),
+    .switch:has(input[value="team"]:checked) tbody tr > :nth-child(4) { background-image: linear-gradient(var(--spalte), var(--spalte)); }
+    .switch tbody tr:last-child > :first-child { border-bottom-left-radius: 10px; }
+    .switch tbody tr:last-child > :last-child { border-bottom-right-radius: 10px; }
+
+    /* 3. Diagrams: gentle gradient, shadow in the box's own hue, number dots */
+    .steps > li { --ton: var(--du-bg); --schein: rgb(60 66 78); --hell: 60%; }
+    .steps > li[data-who="claude"] { --ton: var(--claude-bg); --schein: #2f6fb5; }
+    .steps > li[data-who="netz"] { --ton: var(--netz-bg); --schein: #c2702a; }
+    .steps > li[data-who="lokal"] { --ton: var(--lokal-bg); --schein: #3d8a4a; }
+    .steps > li[data-who] { background: linear-gradient(to bottom, color-mix(in srgb, var(--ton), white var(--hell)), var(--ton)); box-shadow: 0 1px 2px color-mix(in srgb, var(--schein) 18%, transparent), 0 4px 10px color-mix(in srgb, var(--schein) 18%, transparent); }
+    .steps > li[data-who="du"] { background: linear-gradient(to bottom, #fff, #f5f6f8); }
+    .steps .t::before { content: counter(step); display: inline-block; min-width: 1.45em; height: 1.45em; margin-right: .35em; border-radius: 1em; background: color-mix(in srgb, var(--schein) 17%, transparent); font-size: .85em; line-height: 1.45em; text-align: center; }
+    .steps > li + li::before { font-weight: bold; -webkit-text-stroke: .6px currentColor; }
+
+    /* 4. Disclosure rows as flat bars with a chevron */
+    .arbeitsweise summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; padding: .55rem .9rem; border-radius: 10px; background: var(--flaeche); box-shadow: var(--shadow-fine); }
+    .arbeitsweise summary::-webkit-details-marker { display: none; }
+    .arbeitsweise summary::after { content: ""; flex: none; width: .45rem; height: .45rem; margin-right: .2rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .arbeitsweise details[open] > summary::after { transform: rotate(225deg); }
+    .arbeitsweise summary:focus-visible { outline: 2px solid var(--claude-bd); outline-offset: 2px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .arbeitsweise summary::after { transition: transform .2s ease; }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .arbeitsweise { --flaeche: #1f2023; --linie: rgb(255 255 255 / .11); --spur: #101113; --wahl: #34363c; --spalte: rgb(150 185 255 / .08); --kachel: #26272b; }
+      .pro-regeln { border-left-color: #b59a45; }
+      .pro-regeln li::before { background: #d9bd5c; }
+      .steps > li { --hell: 5%; }
+      .steps > li[data-who] { box-shadow: none; }
+      .steps > li[data-who="du"] { background: linear-gradient(to bottom, #232428, #1f2023); }
+      .steps .t::before { background: rgb(255 255 255 / .16); }
+    }
+
+    /* ---- Variant D: one set of tokens for the whole page ---- */
+    :root {
+      --r-gross: 10px; --r-klein: 6px;
+      --a-abschnitt: 2.5rem; --a-block: 1.5rem; --a-eng: .75rem;
+      --flaeche: #fff; --akzent: #2f6fb5; --mischung: 45%;
+      --hell: 60%;
+    }
+    /* Hue per role: fill, edge and shadow colour. Used by steps, table cells, legend and tags */
+    [data-who="du"] { --ton: #f5f6f8; --rand: #c3c7ce; --schein: #3c424e; --oben: #fff; }
+    [data-who="claude"], .cards .tag { --ton: #d4e8fb; --rand: #6f9fd0; --schein: #2f6fb5; }
+    [data-who="netz"] { --ton: #ffdcc2; --rand: #d09562; --schein: #c2702a; }
+    [data-who="lokal"] { --ton: #d9f0dc; --rand: #6fa978; --schein: #3d8a4a; }
+    [data-who], .cards .tag { --verlauf: linear-gradient(to bottom, var(--oben, color-mix(in srgb, var(--ton), white var(--hell))), var(--ton)); }
+
+    /* Headings and vertical rhythm */
+    h2 { font-size: 1.3rem; line-height: 1.35; margin: var(--a-abschnitt) 0 var(--a-eng); }
+    .ablauf h3 { font-size: 1.1rem; line-height: 1.35; margin: var(--a-abschnitt) 0 var(--a-eng); }
+    .ablauf h4, .switch caption, .pro-regeln h3 { font-size: 1rem; line-height: 1.35; }
+    .ablauf h4 { margin: var(--a-block) 0 var(--a-eng); }
+    .switch { margin: var(--a-block) 0 var(--a-eng); }
+    .switch caption { margin: 0; padding-bottom: var(--a-eng); }
+    .ablauf h3 + p { margin-top: 0; }
+    .arbeitsweise details { margin: var(--a-eng) 0; }
+    .arbeitsweise .breit-flow + details { margin-top: var(--a-block); }
+    .arbeitsweise details > p, .arbeitsweise details > dl { padding-inline: .9rem; }
+    .pro-regeln { margin: var(--a-eng) 0; }
+    .pro-regeln h3 { margin: .2rem 0 var(--a-eng); }
+
+    /* Two radii */
+    .cards > li, .steps > li, .pro-regeln, .switch, .arbeitsweise summary { border-radius: var(--r-gross); }
+    .cards .tag, .legend .step, .pro-regeln li, .switch thead th label { border-radius: var(--r-klein); }
+    .switch thead th:nth-child(2) { border-radius: calc(var(--r-klein) + .4rem) 0 0 calc(var(--r-klein) + .4rem); }
+    .switch thead th:last-child { border-radius: 0 calc(var(--r-klein) + .4rem) calc(var(--r-klein) + .4rem) 0; }
+    .switch thead th:nth-child(2) label { border-top-left-radius: var(--r-klein); }
+    .switch tbody tr:last-child > :first-child { border-bottom-left-radius: var(--r-gross); }
+    .switch tbody tr:last-child > :last-child { border-bottom-right-radius: var(--r-gross); }
+
+    /* Three shadow levels: card, fine, hover. White surfaces have no grey edge */
+    .pro-regeln { border-width: 0 0 0 5px; box-shadow: var(--shadow-card); }
+    .arbeitsweise summary { box-shadow: var(--shadow-fine); }
+    .steps > li[data-who] { background: var(--verlauf); border-color: var(--rand); box-shadow: 0 1px 2px color-mix(in srgb, var(--schein) 18%, transparent), 0 4px 14px color-mix(in srgb, var(--schein) 16%, transparent); }
+
+    /* Colour areas: the same fill everywhere */
+    .legend .step, .cards .tag { border: 1px solid var(--rand); background: var(--verlauf); padding: 0 .5rem; box-shadow: 0 1px 2px color-mix(in srgb, var(--schein) 18%, transparent); }
+    .switch td[data-who] { background-image: linear-gradient(var(--ueber, transparent), var(--ueber, transparent)); }
+    .switch td[data-who="claude"], .switch td[data-who="netz"] { background-color: var(--ton); background-image: linear-gradient(var(--ueber, transparent), var(--ueber, transparent)), var(--verlauf); }
+    .switch:has(input[value="solo"]:checked) tbody tr > :nth-child(2),
+    .switch:has(input[value="firstmate"]:checked) tbody tr > :nth-child(3),
+    .switch:has(input[value="team"]:checked) tbody tr > :nth-child(4) { --ueber: var(--spalte); }
+
+    /* One number badge for steps and rules */
+    .steps .t::before, .pro-regeln li::before { content: counter(step); display: inline-block; box-sizing: border-box; flex: none; width: 1.5rem; min-width: 0; height: 1.5rem; margin: 0 .4rem 0 0; border-radius: 50%; background: color-mix(in srgb, var(--rand) var(--mischung), var(--flaeche)); color: inherit; font: bold .8rem/1.5rem system-ui, sans-serif; text-align: center; }
+    .pro-regeln li { --rand: #e3b92f; gap: .2rem; }
+    .pro-regeln li::before { content: counter(regel); }
+
+    /* One accent for selection, focus and chevron */
+    :focus-visible, .arbeitsweise summary:focus-visible, .switch th label:has(input:focus-visible) { outline: 2px solid var(--akzent); outline-offset: 2px; }
+    .switch th label:has(input:checked) { box-shadow: inset 0 0 0 2px var(--akzent), var(--shadow-fine); color: var(--akzent); }
+    .arbeitsweise summary::after { border-color: var(--akzent); }
+
+    @media (prefers-color-scheme: dark) {
+      :root { --flaeche: #1f2023; --akzent: #8ab4f8; --mischung: 55%; --hell: 5%; --shadow-card: 0 0 0 1px rgb(255 255 255 / .1); --shadow-fine: 0 0 0 1px rgb(255 255 255 / .1); --shadow-card-hover: 0 0 0 1px rgb(255 255 255 / .2); }
+      [data-who="du"] { --ton: #1f2023; --oben: #232428; --rand: #5a5d65; --schein: #000; }
+      [data-who="claude"], .cards .tag { --ton: #1e3a56; --rand: #5b8fc4; }
+      [data-who="netz"] { --ton: #5a3a22; --rand: #b9824f; }
+      [data-who="lokal"] { --ton: #21452a; --rand: #5f9a69; }
+      .cards > li { border-color: transparent; }
+      .steps > li[data-who], .legend .step, .cards .tag { box-shadow: none; }
+      .pro-regeln li { --rand: #b59a45; }
+    }
   </style>
 </head>
 <body>
@@ -340,6 +504,7 @@
       <summary>Rules for working with Claude Pro</summary>
       <p>Claude Pro has usage limits, per five hours and per week. The workflow is built around them.</p>
       <div class="pro-regeln">
+      <h3>Rules</h3>
       <ul>
         <li><span>Opus for planning and tricky parts. For the rest, I choose the model together with Opus, task by task.</span></li>
         <li><span>One task per session; at about 60&nbsp;% context, <code>/sichern</code> or <code>/stow</code>.</span></li>
