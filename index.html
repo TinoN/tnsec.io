@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tnsec.io</title>
+  <meta name="description" content="I build privacy-friendly apps and tools with AI, and I enjoy playing around with local models to see what they can really do.">
+  <meta property="og:title" content="tnsec.io">
+  <meta property="og:description" content="I build privacy-friendly apps and tools with AI, and I enjoy playing around with local models to see what they can really do.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tnsec.io/">
   <style>
     body { font-family: system-ui, sans-serif; max-width: 68rem; margin: 4rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
     h1 { font-size: 1.6rem; }
@@ -96,11 +101,6 @@
     .steps .w { display: block; font-size: .85rem; font-style: normal; }
     .steps .d { display: block; margin-top: .3rem; font-size: .95rem; }
 
-    /* Helpers: no fixed order, so no numbers and no arrows */
-    .steps.frei .t::before, .steps.frei > li + li::before { content: none; }
-    .ablauf ul.steps { padding: 0; }
-    .ablauf ul.steps > li { margin: 0; }
-
     /* Box "Rules for Pro": mild yellow cards */
     .pro-regeln {
       --gelb-bg: #fff6d0; --gelb-bd: #d9bd5c; --gelb-text: #222; --rahmen: #888;
@@ -166,6 +166,8 @@
 </head>
 <body>
   <h1>tnsec.io</h1>
+  <p>I build privacy-friendly apps and tools with AI, and I enjoy playing around with local models to see what they can really do. More on <a href="https://github.com/TinoN">my GitHub profile</a>.</p>
+  <p><strong>My setup:</strong> a 13-inch MacBook Pro (Intel i7, 32 GB) to work on, and a Mac Studio (M1 Max, 64 GB) without a screen, where the agents and the local models run.</p>
   <h2>Projects</h2>
   <ul class="cards" role="list">
     <li>
@@ -308,7 +310,7 @@
           <li class="step" data-who="claude"><span class="t">Define the roles</span> <span class="w">Claude: Opus</span> <span class="d">Every specialist gets its own instructions and a fixed model.</span></li>
         </ol></div>
         <div class="breit-flow"><h4>Every step (loop)</h4><div class="loop"><ol class="steps" role="list">
-          <li class="step" data-who="claude"><span class="t">Write the spec</span> <span class="w">Claude: Opus</span> <span class="d">Goal, interfaces and accept&shy;ance criteria. Short.</span></li>
+          <li class="step" data-who="claude"><span class="t">Write the spec</span> <span class="w">Claude: Opus, Haiku for research</span> <span class="d">Goal, interfaces and accept&shy;ance criteria. Short.</span></li>
           <li class="step" data-who="claude"><span class="t">Write tests</span> <span class="w">Claude: Sonnet, Opus for security</span> <span class="d">Only from the spec, before any code exists. I go through the important ones.</span></li>
           <li class="step" data-who="claude"><span class="t">Implement</span> <span class="w">Claude: Sonnet</span> <span class="d">Until all tests are green. The tests are off-limits; the lead checks that.</span></li>
           <li class="step" data-who="claude"><span class="t">Review the code</span> <span class="w">Claude: Opus</span> <span class="d">Looks for errors independently. If it finds any: back to Implement.</span></li>
@@ -316,14 +318,10 @@
           <li class="step" data-who="claude"><span class="t">Accept</span> <span class="w">Claude: Opus</span> <span class="d">The lead looks at the result, commits it and updates the state.</span></li>
         </ol>
           <div class="back"><span class="line" aria-hidden="true"></span><span class="tip" aria-hidden="true"></span><span class="cap">next step</span></div></div></div>
-        <div class="breit-flow"><h4>Helpers when needed</h4><ul class="steps frei" role="list">
-          <li class="step" data-who="claude"><span class="t">Research</span> <span class="w">Claude: Haiku, Sonnet for legal terms</span> <span class="d">Finds and checks sources. The lead says where to look and picks from the results.</span></li>
-          <li class="step" data-who="claude"><span class="t">Special tasks</span> <span class="w">Claude: Sonnet</span> <span class="d">Recurring jobs such as connecting a new data source. The lead accepts the result.</span></li>
-        </ul></div>
         <div class="breit-flow"><h4>Local AI inside the app</h4><ol class="steps" role="list">
           <li class="step" data-who="lokal"><span class="t">Collect data</span> <span class="w">Runs locally</span> <span class="d">The lead sets the sources and the rules.</span></li>
           <li class="step" data-who="lokal"><span class="t">Evaluate it</span> <span class="w">Runs locally: Qwen4 (56B, 8-bit)</span> <span class="d">Extracts details, translates, looks at photos, rates matches. Uses no Claude quota. The lead sets the tasks and measures the quality.</span></li>
-          <li class="step" data-who="lokal"><span class="t">Show the results</span> <span class="w">Runs locally</span> <span class="d">Search, map, favourites. The lead plans the features and checks the interface.</span></li>
+          <li class="step" data-who="lokal"><span class="t">Show the results</span> <span class="w">Runs locally</span> <span class="d">In the app. The lead plans the features and checks the interface.</span></li>
         </ol></div>
         <p>Local AI is good at many small, clearly defined tasks. It still needs instructions and checks, so I don’t let it run on its own. My <a href="https://github.com/TinoN/lokale-coding-modelle">test of local coding models</a> showed the same.</p>
         <div class="breit-flow"><h4>At the milestone</h4><ol class="steps" role="list">
