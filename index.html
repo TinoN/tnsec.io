@@ -326,6 +326,17 @@
       .steps > li[data-who], .legend .step, .cards .tag { box-shadow: none; }
       .pro-regeln li { --rand: #b59a45; }
     }
+
+    /* Fix: step titles with hanging badge; column tint only on uncoloured cells */
+    .steps .t { display: flex; align-items: flex-start; gap: .35rem; }
+    .steps .t::before, .pro-regeln li::before { width: 1.35rem; height: 1.35rem; line-height: 1.35rem; font-size: .75rem; }
+    .steps .t::before { margin: .05rem 0 0; }
+    @media (min-width: 60rem) {
+      .arbeitsweise { --gap: 1.25rem; }
+      .loop .steps > li { padding-inline: .4rem; }
+      .loop .steps .t { font-size: .88rem; }
+    }
+    .switch:has(input[value]:checked) tbody tr > td:is([data-who="claude"], [data-who="netz"]) { background-image: var(--verlauf); }
   </style>
 </head>
 <body>
