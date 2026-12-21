@@ -341,6 +341,7 @@
 </head>
 <body>
   <h1>tnsec.io</h1>
+  <p><strong>Available for remote software projects and part-time roles, and for helping teams set up a structured AI development workflow.</strong></p>
   <p>I build privacy-friendly apps and tools with AI, and I enjoy playing around with local models to see what they can really do. More on <a href="https://github.com/TinoN">my GitHub profile</a>.</p>
   <p><strong>My setup:</strong> a 13-inch MacBook Pro (Intel i7, 32 GB) to work on, and a Mac Studio (M1 Max, 64 GB) without a screen, where the agents and the local models run.</p>
   <h2>Projects</h2>
@@ -387,7 +388,7 @@
     <li>
       <span class="tag">Comparison</span>
       <h3>Qwen4-35b: original vs. abliterated</h3>
-      <p>Excerpts from conversations with Qwen4-35b, including its thinking, some side by side with an abliterated version, whose refusals have been removed.</p>
+      <p>Excerpts from conversations with Qwen4-35b, including its thinking, some side by side with an abliterated version whose refusals have been removed, to show how safety training shapes the answers.</p>
       <p class="links"><a href="https://tinon.github.io/qwen4Conversations/">Read the conversations</a></p>
     </li>
     <li>
@@ -407,9 +408,9 @@
         <thead><tr><td></td><th scope="col"><label><input type="radio" name="variant" value="solo" checked> Solo</label></th><th scope="col"><label><input type="radio" name="variant" value="firstmate"> With firstmate</label></th><th scope="col"><label><input type="radio" name="variant" value="team"> Specialist team with local AI</label></th></tr></thead>
         <tbody>
           <tr><th scope="row">Decides</th><td data-who="du">Me</td><td data-who="du">Me</td><td data-who="du">Me</td></tr>
-          <tr><th scope="row">Organises</th><td data-who="du">Me</td><td data-who="claude">firstmate</td><td data-who="claude">An Opus session</td></tr>
+          <tr><th scope="row">Organises</th><td data-who="du">Me</td><td data-who="claude"><a href="#term-firstmate">firstmate</a></td><td data-who="claude">An Opus session</td></tr>
           <tr><th scope="row">Does the work</th><td data-who="claude">One agent</td><td data-who="claude">Workers</td><td data-who="claude">Specialists</td></tr>
-          <tr><th scope="row">Reviews the code</th><td data-who="du">Me</td><td data-who="netz">no-mistakes</td><td data-who="claude">Opus</td></tr>
+          <tr><th scope="row">Reviews the code</th><td data-who="du">Me</td><td data-who="netz"><a href="#term-no-mistakes">no-mistakes</a></td><td data-who="claude">Opus</td></tr>
           <tr><th scope="row">Models</th><td>Opus, others depending on the task</td><td>Opus, others depending on the task</td><td>Opus, Sonnet, Haiku, local Qwen4 (56B, 8-bit)</td></tr>
         </tbody>
       </table>
@@ -486,7 +487,8 @@
         </ol></div>
         <div class="breit-flow"><h4>Every step (loop)</h4><div class="loop"><ol class="steps" role="list">
           <li class="step" data-who="claude"><span class="t">Write the spec</span> <span class="w">Claude: Opus, Haiku for research</span> <span class="d">Goal, interfaces and accept&shy;ance criteria. Short.</span></li>
-          <li class="step" data-who="claude"><span class="t">Write tests</span> <span class="w">Claude: Sonnet, Opus for security</span> <span class="d">Only from the spec, before any code exists. I go through the important ones.</span></li>
+          <li class="step" data-who="claude"><span class="t">Write tests</span> <span class="w">Claude: Sonnet, Opus for security</span> <span class="d">Only from the spec, before any code exists.</span></li>
+          <li class="step" data-who="du"><span class="t">Spot-check the tests</span> <span class="w">Me</span> <span class="d">I go through the important ones. Fixes go back to the test writer.</span></li>
           <li class="step" data-who="claude"><span class="t">Implement</span> <span class="w">Claude: Sonnet</span> <span class="d">Until all tests are green. The tests are off-limits; the lead checks that.</span></li>
           <li class="step" data-who="claude"><span class="t">Review the code</span> <span class="w">Claude: Opus</span> <span class="d">Looks for errors independently. If it finds any: back to Implement.</span></li>
           <li class="step" data-who="claude"><span class="t">Check the product</span> <span class="w">Claude: Sonnet</span> <span class="d">When data or display change: tries real examples as a user would. Errors: back to Implement.</span></li>
@@ -530,17 +532,17 @@
       <summary>Why fresh sessions?</summary>
       <p>With every step, a session's conversation history grows longer. With every message, Claude rereads the whole history, so a full session uses up more of the subscription limit with each step. Hence the rule: one task per session. In the specialist team, every specialist starts fresh, so the lead’s session grows more slowly. At about 60 %, save the state (<code>/sichern</code> or <code>/stow</code>) and empty the history with <code>/clear</code>.</p>
     </details>
-    <details>
+    <details id="terms">
       <summary>Terms</summary>
       <dl>
         <dt>Claude Code</dt><dd>Anthropic's programming tool that works with AI in the terminal.</dd>
         <dt>Claude Pro</dt><dd>The subscription I work with. It limits usage per five hours and per week.</dd>
         <dt>Opus, Sonnet, Haiku</dt><dd>Claude models. Opus is for planning and tricky parts, Sonnet for implementing, Haiku for quick research.</dd>
         <dt>Qwen4</dt><dd>An AI model that runs locally on my Mac and uses none of the Claude quota.</dd>
-        <dt><a href="https://github.com/kunchenguid/firstmate">firstmate</a></dt><dd>Hands out tasks to Claude agents (workers) and keeps track of where they stand.</dd>
+        <dt id="term-firstmate"><a href="https://github.com/kunchenguid/firstmate">firstmate</a></dt><dd>Hands out tasks to Claude agents (workers) and keeps track of where they stand.</dd>
         <dt>Agent, worker</dt><dd>A Claude that works on one task with its own, fresh history. firstmate calls them workers.</dd>
         <dt>Safety net</dt><dd>The automatic checks: tests, linter and type checks. Nothing is done until they pass.</dd>
-        <dt>no-mistakes</dt><dd>Checks automatically before anything ships: code review, tests, docs and lint, then a pull request.</dd>
+        <dt id="term-no-mistakes">no-mistakes</dt><dd>Checks automatically before anything ships: code review, tests, docs and lint, then a pull request.</dd>
         <dt>newproj</dt><dd>My own script that sets up a new project with a basic scaffold.</dd>
         <dt><code>make check</code></dt><dd>One command that runs tests, linters and type checks in a single pass.</dd>
         <dt><code>/sichern</code>, <code>/stow</code>, <code>/clear</code></dt><dd><code>/sichern</code> (my own command, with a German name) and <code>/stow</code> save the current state for the next session; <code>/clear</code> empties the conversation history.</dd>
@@ -548,5 +550,16 @@
       </dl>
     </details>
   </div>
+  <script>
+    // Open the collapsed Terms list before jumping to a term linked from the table.
+    function openTerm() {
+      if (location.hash.startsWith("#term-")) document.getElementById("terms").open = true;
+    }
+    addEventListener("hashchange", openTerm);
+    openTerm();
+    document.querySelectorAll('a[href^="#term-"]').forEach(a => a.addEventListener("click", () => {
+      document.getElementById("terms").open = true;
+    }));
+  </script>
 </body>
 </html>
